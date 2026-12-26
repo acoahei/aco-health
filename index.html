@@ -1,0 +1,3294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ACO 健康关怀·独立版</title>
+    <style>
+      /* ===== 原版 theme.css 口径：色板 / 字号阶梯 / 组件语言 ===== */
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f7f5;
+        --surface: #ffffff;
+        --surface-alt: #efefec;
+        --text: #101010;
+        --dim: #54544e;
+        --border: #d8d8d2;
+        --accent: #a4d233;
+        --accent-deep: #47630a;
+        --on-accent: #1d2a02;
+        --warn: #b45309;
+        --danger: #b91c1c;
+        --radius: 16px;
+        --radius-sm: 10px;
+        --radius-lg: 22px;
+        --hairline: #e7e7e1;
+        --shadow-card: 0 1px 2px rgb(16 16 16 / 0.05), 0 4px 14px rgb(16 16 16 / 0.04);
+        --shadow-hero: 0 2px 6px rgb(16 16 16 / 0.06), 0 14px 34px rgb(16 16 16 / 0.09);
+        --shadow-pop: 0 10px 30px rgb(16 16 16 / 0.16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0c0c;
+          --surface: #161616;
+          --surface-alt: #1f1f1f;
+          --text: #f7f7f4;
+          --dim: #c2c2ba;
+          --border: #3a3a3a;
+          --accent: #a4d233;
+          --accent-deep: #c4ec6a;
+          --on-accent: #1d2a02;
+          --warn: #fbbf24;
+          --danger: #fca5a5;
+          --hairline: #2b2b2b;
+          --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.3);
+          --shadow-hero: 0 2px 6px rgb(0 0 0 / 0.45), 0 14px 34px rgb(0 0 0 / 0.4);
+          --shadow-pop: 0 10px 30px rgb(0 0 0 / 0.55);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+        font-size: 18px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; }
+      ul { list-style: none; }
+      fieldset { border: 0; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; background: none; border: 0; padding: 0; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+      button {
+        transition: background-color .18s ease, color .18s ease, border-color .18s ease, opacity .18s ease, transform .12s ease;
+      }
+      button:not(:disabled):active { transform: scale(.975); }
+      @media (prefers-reduced-motion: reduce) {
+        button { transition: none; }
+        button:not(:disabled):active { transform: none; }
+      }
+      :focus-visible { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+      .tnum { font-variant-numeric: tabular-nums; }
+      .unit { margin-left: .3em; font-size: .42em; font-weight: 400; color: var(--dim); letter-spacing: .01em; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+      /* 字号阶梯（原版 @theme） */
+      .t-xs { font-size: 13px; line-height: 19px; }
+      .t-sm { font-size: 17px; line-height: 26px; }
+      .t-base { font-size: 18px; line-height: 29px; }
+      .t-lg { font-size: 21px; line-height: 32px; }
+      .t-xl { font-size: 24px; line-height: 34px; }
+      .t-2xl { font-size: 28px; line-height: 38px; }
+      .t-3xl { font-size: 34px; line-height: 44px; }
+
+      /* ===== 组件（原版 components 层） ===== */
+      .btn-primary {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        min-height: 52px; padding: .65rem 1.5rem; border: none; border-radius: 999px;
+        background: var(--accent); color: var(--on-accent); font-weight: 700; line-height: 1.35;
+        box-shadow: 0 1px 2px rgb(29 42 2 / .18), 0 6px 16px rgb(164 210 51 / .22); cursor: pointer;
+      }
+      .btn-primary:disabled { opacity: .4; box-shadow: none; cursor: default; }
+      .btn-sm { min-height: 44px; padding: .4rem 1.1rem; }
+      .btn-outline {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        min-height: 52px; padding: .65rem 1.5rem; border: 1.5px solid var(--text); border-radius: 999px;
+        background: var(--surface); color: var(--text); font-weight: 700; line-height: 1.35; cursor: pointer;
+      }
+      .btn-outline:disabled { opacity: .4; cursor: default; }
+      .btn-dark {
+        border: none; border-radius: var(--radius); background: var(--text); color: var(--bg);
+        box-shadow: var(--shadow-card); cursor: pointer;
+      }
+      .btn-dark:disabled { opacity: .5; cursor: default; }
+      .field {
+        border: 1px solid var(--border); border-radius: var(--radius-sm);
+        background: var(--surface); color: var(--text);
+        transition: border-color .18s ease, box-shadow .18s ease;
+      }
+      .field:focus { border-color: var(--accent-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); outline: none; }
+      .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-card); }
+      .card-flat { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+      .card-hint { border: 1px solid var(--hairline); border-radius: var(--radius); background: color-mix(in srgb, var(--surface-alt) 55%, var(--surface)); }
+      .card-danger { border: 1px solid color-mix(in srgb, var(--danger) 55%, var(--border)); border-radius: var(--radius); background: color-mix(in srgb, var(--danger) 4%, var(--surface)); box-shadow: var(--shadow-card); }
+      .card-hero {
+        position: relative; overflow: hidden; border: 1px solid var(--border);
+        border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-hero);
+      }
+      .card-hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--accent); }
+      .badge {
+        display: inline-flex; align-items: center; gap: .3rem; padding: .18rem .7rem;
+        border: 1px solid; border-radius: 999px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+      }
+      .badge-normal { color: var(--accent-deep); border-color: color-mix(in srgb, var(--accent-deep) 35%, transparent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+      .badge-warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+      .badge-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
+      .badge-unknown { color: var(--dim); border-color: var(--border); background: var(--surface-alt); }
+      .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface-alt); }
+      .seg > button { border: none; border-radius: 999px; background: transparent; color: var(--dim); cursor: pointer; }
+      .seg > button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 700; box-shadow: 0 1px 3px rgb(16 16 16 / .14); }
+      .chip { border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+      .chip[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--bg); font-weight: 700; }
+      .empty { border: 1.5px dashed var(--border); border-radius: var(--radius); background: color-mix(in srgb, var(--surface-alt) 35%, var(--surface)); }
+
+      /* 页面切换过渡（原版 .page-in） */
+      @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+      .page-in { animation: page-in .22s ease-out; }
+      @keyframes num-in { from { opacity: .25; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+      .num-in { animation: num-in .25s ease-out; }
+      @media (prefers-reduced-motion: reduce) {
+        .page-in, .num-in { animation: none; }
+      }
+
+      /* ===== 布局工具（对应原版 Tailwind 用法） ===== */
+      .wrap-main { margin: 0 auto; max-width: 48rem; padding: 1.25rem 1.25rem 7rem; }
+      .wrap-narrow { margin: 0 auto; max-width: 42rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+      .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; } .block { display: block; }
+      .items-center { align-items: center; } .items-baseline { align-items: baseline; } .items-end { align-items: flex-end; } .items-start { align-items: flex-start; }
+      .justify-between { justify-content: space-between; } .justify-center { justify-content: center; }
+      .flex-1 { flex: 1; } .flex-wrap { flex-wrap: wrap; } .shrink-0 { flex-shrink: 0; } .min-w-0 { min-width: 0; }
+      .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      @media (min-width: 640px) { .sm-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .gap-px { gap: 1px; } .gap-1 { gap: .25rem; } .gap-15 { gap: .375rem; } .gap-2 { gap: .5rem; } .gap-25 { gap: .625rem; } .gap-3 { gap: .75rem; } .gap-4 { gap: 1rem; }
+      .gap-x-3 { column-gap: .75rem; } .gap-x-5 { column-gap: 1.25rem; } .gap-y-1 { row-gap: .25rem; }
+      .w-full { width: 100%; } .w-2 { width: .5rem; } .w-25 { width: .625rem; } .w-3 { width: .75rem; } .w-5 { width: 1.25rem; } .w-7 { width: 1.75rem; } .w-10 { width: 2.5rem; } .w-12 { width: 3rem; } .w-20 { width: 5rem; } .w-32 { width: 8rem; }
+      .h-05 { height: .125rem; } .h-1 { height: .25rem; } .h-2 { height: .5rem; } .h-25 { height: .625rem; } .h-3 { height: .75rem; } .h-5 { height: 1.25rem; } .h-6 { height: 1.5rem; } .h-7 { height: 1.75rem; } .h-8 { height: 2rem; } .h-9 { height: 2.25rem; } .h-10 { height: 2.5rem; }
+      .mt-05 { margin-top: .125rem; } .mt-1 { margin-top: .25rem; } .mt-15 { margin-top: .375rem; } .mt-2 { margin-top: .5rem; } .mt-25 { margin-top: .625rem; } .mt-3 { margin-top: .75rem; } .mt-35 { margin-top: .875rem; } .mt-4 { margin-top: 1rem; } .mt-5 { margin-top: 1.25rem; } .mt-6 { margin-top: 1.5rem; } .mt-8 { margin-top: 2rem; } .mt-10 { margin-top: 2.5rem; } .mt-12 { margin-top: 3rem; }
+      .mb-1 { margin-bottom: .25rem; } .mb-2 { margin-bottom: .5rem; } .mb-35 { margin-bottom: .875rem; } .mb-4 { margin-bottom: 1rem; }
+      .ml-1 { margin-left: .25rem; } .ml-2 { margin-left: .5rem; } .mx-auto { margin-left: auto; margin-right: auto; }
+      .p-3 { padding: .75rem; } .p-35 { padding: .875rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; } .p-6 { padding: 1.5rem; }
+      .px-05 { padding-left: .125rem; padding-right: .125rem; } .px-2 { padding-left: .5rem; padding-right: .5rem; } .px-3 { padding-left: .75rem; padding-right: .75rem; } .px-35 { padding-left: .875rem; padding-right: .875rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; } .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .py-05 { padding-top: .125rem; padding-bottom: .125rem; } .py-1 { padding-top: .25rem; padding-bottom: .25rem; } .py-15 { padding-top: .375rem; padding-bottom: .375rem; } .py-2 { padding-top: .5rem; padding-bottom: .5rem; } .py-25 { padding-top: .625rem; padding-bottom: .625rem; } .py-3 { padding-top: .75rem; padding-bottom: .75rem; } .py-35 { padding-top: .875rem; padding-bottom: .875rem; } .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .pt-25 { padding-top: .625rem; } .pt-35 { padding-top: .875rem; } .pt-4 { padding-top: 1rem; } .pt-5 { padding-top: 1.25rem; } .pt-8 { padding-top: 2rem; } .pt-10 { padding-top: 2.5rem; }
+      .pb-15 { padding-bottom: .375rem; } .pb-2 { padding-bottom: .5rem; } .pb-4 { padding-bottom: 1rem; } .pb-10 { padding-bottom: 2.5rem; } .pb-12 { padding-bottom: 3rem; }
+      .space-y-15 > * + * { margin-top: .375rem; } .space-y-2 > * + * { margin-top: .5rem; } .space-y-3 > * + * { margin-top: .75rem; } .space-y-4 > * + * { margin-top: 1rem; } .space-y-5 > * + * { margin-top: 1.25rem; }
+      .divide-y > * + * { border-top: 1px solid var(--hairline); }
+      .border { border: 1px solid var(--border); } .border-2 { border: 2px solid var(--border); }
+      .border-t { border-top: 1px solid var(--border); } .border-t-2 { border-top: 2px solid var(--text); } .border-t-h { border-top: 1px solid var(--hairline); }
+      .border-b { border-bottom: 1px solid var(--border); } .border-y { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+      .border-text { border-color: var(--text); } .border-hairline { border-color: var(--hairline); }
+      .rounded { border-radius: var(--radius); } .rounded-sm { border-radius: var(--radius-sm); } .rounded-lg { border-radius: var(--radius-lg); } .rounded-full { border-radius: 999px; }
+      .bg-surface { background: var(--surface); } .bg-alt { background: var(--surface-alt); } .bg-bg { background: var(--bg); } .bg-hairline { background: var(--hairline); } .bg-accent { background: var(--accent); }
+      .shadow-card { box-shadow: var(--shadow-card); }
+      .text-dim { color: var(--dim); } .text-warn { color: var(--warn); } .text-danger { color: var(--danger); } .text-accent-deep { color: var(--accent-deep); } .text-text { color: var(--text); }
+      .font-medium { font-weight: 500; } .font-bold { font-weight: 700; } .font-black { font-weight: 900; }
+      .leading-5 { line-height: 19px; } .leading-6 { line-height: 26px; } .leading-7 { line-height: 28px; } .leading-8 { line-height: 32px; } .leading-none { line-height: 1; } .leading-snug { line-height: 1.3; } .leading-tight { line-height: 1.25; }
+      .tracking-tight { letter-spacing: -.01em; } .tracking-widest { letter-spacing: .1em; }
+      .text-left { text-align: left; } .text-right { text-align: right; } .text-center { text-align: center; }
+      .underline { text-decoration: underline; } .underline-offset-4 { text-underline-offset: 4px; }
+      .cursor-pointer { cursor: pointer; } .overflow-hidden { overflow: hidden; } .relative { position: relative; } .absolute { position: absolute; }
+      .hidden { display: none; }
+      .speech-btn {
+        margin-top: .75rem; display: inline-flex; align-items: center; gap: .5rem;
+        border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+        padding: .625rem 1rem; font-size: 17px; line-height: 26px; font-weight: 700; box-shadow: var(--shadow-card);
+      }
+      .bottom-nav {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        border-top: 1px solid var(--hairline);
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        box-shadow: 0 -8px 28px rgb(16 16 16 / .07);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .bottom-nav-in { margin: 0 auto; max-width: 48rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .bottom-nav button { padding: .75rem 0; font-size: 17px; line-height: 26px; color: var(--dim); }
+      .bottom-nav button[aria-current="page"] { font-weight: 700; color: var(--text); }
+      .bottom-nav .nav-dot { margin: 0 auto .25rem; display: block; height: .25rem; border-radius: 999px; transition: all .2s; }
+      .switch-btn { position: relative; height: 1.75rem; width: 3rem; flex-shrink: 0; border-radius: 999px; transition: background-color .18s ease; }
+      .switch-knob { position: absolute; top: .125rem; height: 1.5rem; width: 1.5rem; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgb(16 16 16 / .25); transition: all .2s; }
+      details > summary { list-style: none; }
+      details > summary::-webkit-details-marker { display: none; }
+      @media print {
+        .bottom-nav, .no-print { display: none !important; }
+        .wrap-main { padding-bottom: 0; }
+        body { background: #fff; }
+      }
+    </style>
+  </head>
+  <body>
+
+  <!-- ============ 首次使用：免责声明 + 隐私说明（原版声明门） ============ -->
+  <div id="gate" style="display:none;">
+    <main class="wrap-narrow" style="padding-bottom:3rem; padding-top:2.5rem;">
+      <p class="t-sm font-medium tracking-widest text-dim">团队内部 · 免费使用</p>
+      <h1 class="t-3xl font-black leading-tight tracking-tight" style="margin-top:.5rem;">ACO 健康关怀</h1>
+      <p class="t-base" style="margin-top:.75rem; line-height:28px; color:var(--dim);">
+        您好，我们陪您一起把身体照顾好。血压、血糖、血脂、尿酸这些数，量完记在这里，就能看趋势、收提醒，还能按您自己的情况给您饮食和日常起居的建议。不用着急，一步一步来。
+      </p>
+
+      <section aria-label="免责声明" style="margin-top:2rem; border-top:2px solid var(--text); padding-top:1.25rem;">
+        <h2 class="t-lg font-bold">免责声明（请先阅读）</h2>
+        <div class="space-y-3 t-sm" style="margin-top:.75rem; line-height:26px;">
+          <p>
+            <strong>本工具只做健康管理参考，不是医疗器械，不提供医疗诊断，不开具处方。</strong>
+            所有指标判读均依据公开通用的成人参考范围，个体差异、检测误差都可能影响结果，不能替代医生的面诊与实验室检查。
+          </p>
+          <p>
+            <strong>指标异常请及时就医。</strong>出现胸痛、呼吸困难、意识异常、持续高热等急症症状时，请立即拨打急救电话或前往医院，不要依赖本工具判断。
+          </p>
+          <p>
+            饮食与生活建议为一般性健康科普信息；用药的开始、调整与停止必须由医生决定，本工具只提供服药时间提醒。
+          </p>
+          <p>
+            <strong>本助手不推荐药物、不推荐保健品。</strong>饮食建议仅为日常食物建议；吃不吃药、吃什么药，请听医生的。
+          </p>
+        </div>
+      </section>
+
+      <section aria-label="隐私说明" style="margin-top:2rem; border-top:1px solid var(--border); padding-top:1.25rem;">
+        <h2 class="t-lg font-bold">隐私说明</h2>
+        <div class="space-y-3 t-sm" style="margin-top:.75rem; line-height:26px;">
+          <p>
+            <strong>您的健康数据只属于您。</strong>打开就能用，不用先注册：第一次打开时，会在您这台设备上生成一个只有这台设备认得的身份标记，档案、记录和提醒都按这个标记分开保存，只有在这台设备上打开才看得到；团队管理员、其他成员都看不到任何人的个人健康数据。
+          </p>
+          <p>
+            <strong>想换设备也不丢，可以绑定 Web3 地址账号。</strong>确认声明后就能用您的 Web3 钱包地址加一个密码开账号，数据按账号保存在服务端；换手机、换浏览器时，用同一个地址＋密码登录，数据就都回来了。密码在服务端只保存安全哈希（相当于存指纹，不存原密码），任何人都看不到您的明文密码；地址只是用来认人的，<strong>不用连钱包、不用签名，更不碰您链上的任何资产</strong>。请注意：本工具没有短信或邮箱验证，密码忘了就没法找回账号，请记牢。
+          </p>
+          <p>
+            如果不绑定账号，也请注意：身份标记只保存在这台设备的浏览器里。清除浏览器数据、换设备或换浏览器打开，都会生成新标记，之前的记录将无法找回；也请不要在公用设备上使用本工具。
+          </p>
+          <p>
+            数据仅用于：展示您本人的趋势与提醒、生成您的健康建议清单。不出售、不外传、不用于广告。团队层面只统计“有多少人在使用、每天有多少人打开”这类总数，管理员凭口令也只能看到这些总数，看不到任何人的健康数据、档案内容或地址明细。
+          </p>
+        </div>
+      </section>
+
+      <label class="card flex cursor-pointer items-start gap-3 p-4" style="margin-top:2rem;">
+        <input type="checkbox" id="gate-check" style="margin-top:.25rem; height:1.25rem; width:1.25rem; flex-shrink:0; accent-color:#5c7a12;" />
+        <span class="t-sm" style="line-height:26px;">
+          我已阅读并知晓：本工具只做健康管理参考，不提供医疗诊断与处方；指标异常时我会及时就医。我的健康数据仅本人可见。
+        </span>
+      </label>
+      <p role="alert" id="gate-error" class="t-sm text-danger" style="margin-top:.75rem; display:none;"></p>
+      <button type="button" id="gate-confirm" class="btn-primary w-full" style="margin-top:1rem;" disabled>确认知晓，开始使用</button>
+    </main>
+  </div>
+
+  <!-- ============ 建档（原版 setup 屏） ============ -->
+  <div id="setup" style="display:none;">
+    <main class="wrap-narrow" style="padding-bottom:2.5rem; padding-top:2rem;">
+      <h1 class="t-2xl font-black tracking-tight">先建一份健康档案</h1>
+      <p class="t-sm text-dim" style="margin-top:.5rem; line-height:26px;">
+        填好年龄、性别、身高和病史标签后，饮食、运动、作息这些建议和参考范围都会按你本人的情况生成。也可以先跳过，之后在「我的」里随时补填。
+      </p>
+      <div id="setup-account"></div>
+      <div id="setup-profile"></div>
+      <button type="button" id="setup-skip" class="w-full t-sm text-dim underline underline-offset-4" style="margin-top:1rem; padding:.5rem 0;">先跳过，直接开始记录</button>
+    </main>
+  </div>
+
+  <!-- ============ 主界面 ============ -->
+  <div id="app" style="display:none;">
+    <main class="wrap-main">
+      <div id="view-root" class="page-in"></div>
+    </main>
+    <nav aria-label="主导航" class="bottom-nav">
+      <div class="bottom-nav-in" id="bottom-nav"></div>
+    </nav>
+  </div>
+
+  <script>
+  "use strict";
+  /* ================= 数据层（只存本机浏览器，格式与旧版完全兼容） ================= */
+  var LS_KEY = "aco-health-standalone-v1";
+  var state = { agreed: false, profile: null, records: [], reminders: [] };
+
+  /* 旧版 9 个合并项目 → 31 项：把老记录逐项拆开，老数据一笔不丢（沿用上一轮迁移） */
+  function migrateRecords(recs) {
+    var out = [];
+    recs.forEach(function (r) {
+      var v = r.values || {};
+      function push(type, val) {
+        if (typeof val === "number" && !isNaN(val)) out.push({ id: r.id + "-" + type, type: type, ts: r.ts, value: val, note: r.note || "" });
+      }
+      switch (r.type) {
+        case "bp": push("systolic", v.sys); push("diastolic", v.dia); push("pulse", v.hr); break;
+        case "glucose": push(v.meal === "post" ? "glucose_post" : "glucose_fasting", v.val); break;
+        case "lipids": push("tc", v.tc); push("tg", v.tg); push("ldl", v.ldl); push("hdl", v.hdl); break;
+        case "weight": push("weight", v.kg); break;
+        case "temp": push("temperature", v.val); break;
+        case "spo2": push("spo2", v.val); break;
+        case "uric": push("uric_acid", v.val); break;
+        case "sleep": push("sleep_hours", v.hours); break;
+        case "steps": push("steps", v.val); break;
+        default:
+          if (typeof r.value === "number") out.push(r);
+          break;
+      }
+    });
+    return out;
+  }
+  var OLD_TAG_MAP = { "血糖偏高": "糖尿病/血糖高", "血脂偏高": "高血脂", "尿酸偏高": "高尿酸/痛风", "心脏不太好": "心脏不太好", "肾不太好": "肾功能问题" };
+  function migrateProfile(p) {
+    if (!p) return p;
+    if (Array.isArray(p.tags)) {
+      p.tags = p.tags.map(function (t) { return OLD_TAG_MAP[t] || t; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    }
+    if (p.name === undefined) p.name = "";
+    if (p.allergies === undefined) p.allergies = "";
+    if (p.city === undefined) p.city = "";
+    return p;
+  }
+  /* 提醒重复日：旧版「每天/工作日/周末」→ 原版口径 daily / 星期序号串 */
+  function migrateReminderDays(days) {
+    if (days === "每天") return "daily";
+    if (days === "工作日") return "1,2,3,4,5";
+    if (days === "周末") return "6,7";
+    return days || "daily";
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && typeof d === "object") {
+          state.agreed = !!d.agreed;
+          state.profile = migrateProfile(d.profile || null);
+          state.records = migrateRecords(Array.isArray(d.records) ? d.records : []);
+          state.reminders = (Array.isArray(d.reminders) ? d.reminders : []).map(function (r) {
+            r.days = migrateReminderDays(r.days);
+            return r;
+          });
+        }
+      }
+    } catch (e) { /* 存储不可用时静默降级，本次打开仍可使用 */ }
+  }
+  function save() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+  /* ================= 健康知识库（原版 health.ts 逐字移植） ================= */
+  function okG(note) { return { level: "normal", label: "正常", note: note }; }
+  function warnG(note) { return { level: "warn", label: "偏高/需注意", note: note }; }
+  function warnLowG(note) { return { level: "warn", label: "偏低/需注意", note: note }; }
+  function dangerG(note) { return { level: "danger", label: "异常", note: note }; }
+
+  var METRIC_GROUPS = ["血压心率", "血糖", "血脂", "尿酸与体重", "体征", "睡眠与活动", "生活打卡", "体检化验"];
+  var METRICS = [
+    { key: "systolic", name: "收缩压", unit: "mmHg", group: "血压心率", decimals: 0, rangeText: "90–120（高压）",
+      grade: function (v) {
+        return v >= 180 ? dangerG("收缩压 ≥180 非常高，别犹豫，请立即就医或打急救电话") :
+          v >= 140 ? dangerG("收缩压 ≥140 达到了高血压的诊断线。先别慌：安静坐着歇 10 分钟再量一次，要还是这么高，或者有头晕、胸闷，就让家里人陪您去医院看看") :
+          v >= 130 ? warnG("收缩压 130–139 是正常高值，就是比理想稍高一点。这个阶段先不用紧张：把盐吃淡些、每天多走动，过一两周再复查看看") :
+          v >= 120 ? warnG("收缩压 120–129 略高一点，保持监测就好，吃饭清淡些、别熬夜") :
+          v >= 90 ? okG("收缩压处于理想范围") :
+          warnLowG("收缩压偏低，如有头晕乏力请就医咨询");
+      } },
+    { key: "diastolic", name: "舒张压", unit: "mmHg", group: "血压心率", decimals: 0, rangeText: "60–80（低压）",
+      grade: function (v) {
+        return v >= 110 ? dangerG("舒张压 ≥110 明显异常，请立即就医") :
+          v >= 90 ? dangerG("舒张压 ≥90 达到高血压诊断界值，建议尽快就医评估") :
+          v >= 80 ? warnG("舒张压 80–89 为正常高值，注意复测") :
+          v >= 60 ? okG("舒张压处于理想范围") :
+          warnLowG("舒张压偏低，如有不适请就医咨询");
+      } },
+    { key: "pulse", name: "脉搏", unit: "次/分", group: "血压心率", decimals: 0, rangeText: "60–100",
+      grade: function (v) {
+        return (v > 120 || v < 45) ? dangerG("脉搏明显异常，如伴胸闷心悸请及时就医") :
+          v > 100 ? warnG("静息脉搏偏快，注意休息后复测") :
+          v >= 60 ? okG("脉搏正常") :
+          warnLowG("脉搏偏慢，运动员常见；如有头晕请就医咨询");
+      } },
+    { key: "glucose_fasting", name: "空腹血糖", unit: "mmol/L", group: "血糖", decimals: 1, rangeText: "3.9–6.1",
+      grade: function (v) {
+        return v >= 7.0 ? dangerG("空腹血糖 ≥7.0 达到了糖尿病的诊断线之一。别自己吓自己：先去医院复查确诊，医生会告诉您接下来怎么吃、怎么调理") :
+          v > 6.1 ? warnG("空腹血糖 6.1–6.9 叫空腹血糖受损，就是血糖比正常稍高、还没到糖尿病。主食少吃一点、多走动，过段时间复查") :
+          v >= 3.9 ? okG("空腹血糖正常") :
+          dangerG("血糖偏低，警惕低血糖，请立即补充糖分并就医咨询");
+      } },
+    { key: "glucose_post", name: "餐后2小时血糖", unit: "mmol/L", group: "血糖", decimals: 1, rangeText: "< 7.8",
+      grade: function (v) {
+        return v >= 11.1 ? dangerG("餐后2小时血糖 ≥11.1 达到糖尿病诊断界值之一，请尽快就医确诊") :
+          v > 7.8 ? warnG("餐后血糖 7.8–11.0 为糖耐量异常，注意饮食结构并复查") :
+          okG("餐后2小时血糖正常");
+      } },
+    { key: "hba1c", name: "糖化血红蛋白", unit: "%", group: "血糖", decimals: 1, rangeText: "4.0–6.0",
+      grade: function (v) {
+        return v >= 6.5 ? dangerG("糖化血红蛋白 ≥6.5% 达到糖尿病诊断界值之一，请尽快就医确诊") :
+          v > 6.0 ? warnG("糖化血红蛋白 6.0–6.4% 提示血糖控制欠佳，注意控糖并复查") :
+          v >= 4.0 ? okG("糖化血红蛋白正常，反映近 2–3 个月血糖平稳") :
+          warnLowG("糖化血红蛋白偏低，请结合血糖记录咨询医生");
+      } },
+    { key: "tc", name: "总胆固醇", unit: "mmol/L", group: "血脂", decimals: 2, rangeText: "< 5.2",
+      grade: function (v) {
+        return v >= 6.2 ? dangerG("总胆固醇明显升高，心血管风险增加，建议就医评估") :
+          v >= 5.2 ? warnG("总胆固醇边缘升高，注意低脂饮食") :
+          okG("总胆固醇正常");
+      } },
+    { key: "tg", name: "甘油三酯", unit: "mmol/L", group: "血脂", decimals: 2, rangeText: "< 1.7",
+      grade: function (v) {
+        return v >= 5.6 ? dangerG("甘油三酯重度升高，有胰腺炎风险，请尽快就医") :
+          v >= 2.3 ? dangerG("甘油三酯明显升高，建议就医评估") :
+          v >= 1.7 ? warnG("甘油三酯边缘升高，少油少糖少酒") :
+          okG("甘油三酯正常");
+      } },
+    { key: "ldl", name: "低密度脂蛋白 LDL", unit: "mmol/L", group: "血脂", decimals: 2, rangeText: "< 3.4",
+      grade: function (v) {
+        return v >= 4.9 ? dangerG("LDL 明显升高，是动脉粥样硬化主要危险因素，请就医评估") :
+          v >= 4.1 ? dangerG("LDL 升高，建议就医评估") :
+          v >= 3.4 ? warnG("LDL 边缘升高，注意饱和脂肪摄入") :
+          okG("LDL 处于合适水平");
+      } },
+    { key: "hdl", name: "高密度脂蛋白 HDL", unit: "mmol/L", group: "血脂", decimals: 2, rangeText: "≥ 1.0（越高越好）",
+      grade: function (v) {
+        return v >= 1.0 ? okG("HDL 正常，它是“好胆固醇”") :
+          v >= 0.8 ? warnLowG("HDL 偏低，规律有氧运动有助于提升") :
+          warnLowG("HDL 明显偏低，建议结合其他血脂指标就医评估");
+      } },
+    { key: "uric_acid", name: "尿酸", unit: "µmol/L", group: "尿酸与体重", decimals: 0, rangeText: "男 208–428 / 女 155–357",
+      grade: function (v, ctx) {
+        var hi = ctx.sex === "female" ? 357 : 428;
+        return v > hi + 60 ? dangerG("尿酸明显升高了。尿酸就是身体里没排干净的「垃圾」，攒多了会沉在关节里变成痛风，又疼又肿。建议让家里人陪您去医院看看") :
+          v > hi ? dangerG("尿酸比参考上限高了。尿酸是身体没排干净的「垃圾」，高了容易招痛风：少喝酒、不喝甜饮料、多喝水，过段时间复查") :
+          okG("尿酸在参考范围内，说明排得还顺畅");
+      } },
+    { key: "weight", name: "体重", unit: "kg", group: "尿酸与体重", decimals: 1, rangeText: "结合身高看 BMI",
+      grade: function () { return { level: "unknown", label: "已记录", note: "在总览中结合身高自动计算 BMI 判读" }; } },
+    { key: "body_fat", name: "体脂率", unit: "%", group: "尿酸与体重", decimals: 1, rangeText: "男 15–20 / 女 25–28",
+      grade: function (v, ctx) {
+        var hi = ctx.sex === "female" ? 28 : 20, lo = ctx.sex === "female" ? 21 : 12;
+        return v > hi + 5 ? dangerG("体脂率明显偏高，建议制定减脂计划") :
+          v > hi ? warnG("体脂率偏高，注意饮食与运动") :
+          v >= lo ? okG("体脂率在健康范围") :
+          warnLowG("体脂率偏低，注意营养均衡");
+      } },
+    { key: "waist", name: "腰围", unit: "cm", group: "尿酸与体重", decimals: 1, rangeText: "男 < 90 / 女 < 85",
+      grade: function (v, ctx) {
+        var hi = ctx.sex === "female" ? 85 : 90;
+        return v >= hi + 10 ? dangerG("腰围明显超标，中心性肥胖，心血管代谢风险高") :
+          v >= hi ? warnG("腰围超标（中心性肥胖），注意减腰围") :
+          okG("腰围正常");
+      } },
+    { key: "resting_hr", name: "静息心率", unit: "次/分", group: "体征", decimals: 0, rangeText: "60–100",
+      grade: function (v) {
+        return (v > 110 || v < 45) ? dangerG("静息心率明显异常，如伴不适请及时就医") :
+          v > 100 ? warnG("静息心率偏快，注意睡眠与咖啡因摄入") :
+          v >= 55 ? okG("静息心率正常") :
+          warnLowG("静息心率偏慢，长期运动者常见；如有头晕请就医");
+      } },
+    { key: "spo2", name: "血氧饱和度", unit: "%", group: "体征", decimals: 0, rangeText: "95–100",
+      grade: function (v) {
+        return v < 90 ? dangerG("血氧低于 90%，请立即就医") :
+          v < 95 ? warnG("血氧偏低，注意休息后复测；如有气促请就医") :
+          okG("血氧正常");
+      } },
+    { key: "temperature", name: "体温", unit: "℃", group: "体征", decimals: 1, rangeText: "36.0–37.3（腋温）",
+      grade: function (v) {
+        return v >= 39.0 ? dangerG("高热，请及时就医") :
+          v >= 37.3 ? warnG("体温升高（发热），多饮水休息，持续不退请就医") :
+          v >= 36.0 ? okG("体温正常") :
+          warnLowG("体温偏低，注意保暖后复测");
+      } },
+    { key: "sleep_hours", name: "睡眠时长", unit: "小时", group: "睡眠与活动", decimals: 1, rangeText: "7–9",
+      grade: function (v) {
+        return v < 5 ? dangerG("睡眠严重不足，长期会显著影响血压、血糖与情绪") :
+          v < 7 ? warnG("睡眠不足，成人建议 7–9 小时") :
+          v <= 9.5 ? okG("睡眠时长充足") :
+          warnG("睡眠偏长，如长期嗜睡请就医咨询");
+      } },
+    { key: "sleep_score", name: "睡眠质量评分", unit: "分", group: "睡眠与活动", decimals: 0, rangeText: "≥ 80 为佳",
+      grade: function (v) {
+        return v >= 80 ? okG("睡眠质量良好") :
+          v >= 60 ? warnG("睡眠质量一般，注意睡前习惯") :
+          warnG("睡眠质量较差，建议调整作息；长期失眠请就医");
+      } },
+    { key: "steps", name: "步数", unit: "步", group: "睡眠与活动", decimals: 0, rangeText: "日均 ≥ 8000 为佳",
+      grade: function (v) {
+        return v >= 8000 ? okG("今日活动量达标") :
+          v >= 5000 ? warnG("活动量一般，再走走更好") :
+          warnG("活动量不足，久坐不利代谢，每天尽量走满 6000 步以上");
+      } },
+    { key: "exercise_min", name: "运动时长", unit: "分钟", group: "睡眠与活动", decimals: 0, rangeText: "每周 ≥ 150 分钟中等强度",
+      grade: function (v) {
+        return v >= 30 ? okG("今日运动量不错") :
+          v > 0 ? warnG("动起来是好事，争取每次 30 分钟以上") :
+          warnG("今日尚未记录运动");
+      } },
+    { key: "water_ml", name: "饮水量", unit: "ml", group: "生活打卡", decimals: 0, rangeText: "约 1500–2000 / 日",
+      grade: function (v) {
+        return v >= 1500 ? okG("饮水量充足") :
+          v >= 1000 ? warnG("饮水略少，再喝 1–2 杯") :
+          warnG("饮水不足，分次少量多喝（肾功能异常者遵医嘱控制饮水）");
+      } },
+    { key: "vision_l", name: "左眼视力", unit: "", group: "生活打卡", decimals: 1, rangeText: "5.0 为标准视力（对数视力表）",
+      grade: function (v) {
+        return v >= 5.0 ? okG("视力正常") :
+          v >= 4.8 ? warnG("视力轻度下降，注意用眼卫生，定期验光") :
+          warnG("视力下降明显，建议到眼科检查");
+      } },
+    { key: "vision_r", name: "右眼视力", unit: "", group: "生活打卡", decimals: 1, rangeText: "5.0 为标准视力（对数视力表）",
+      grade: function (v) {
+        return v >= 5.0 ? okG("视力正常") :
+          v >= 4.8 ? warnG("视力轻度下降，注意用眼卫生，定期验光") :
+          warnG("视力下降明显，建议到眼科检查");
+      } },
+    { key: "mood", name: "情绪打卡", unit: "分（1–5）", group: "生活打卡", decimals: 0, rangeText: "4–5 为佳",
+      grade: function (v) {
+        return v >= 4 ? okG("今天状态不错") :
+          v === 3 ? warnG("情绪一般，注意放松") :
+          warnG("情绪持续低落时，请与亲友倾诉，必要时寻求专业帮助");
+      } },
+    { key: "stress", name: "压力打卡", unit: "分（1–5）", group: "生活打卡", decimals: 0, rangeText: "1–2 为佳",
+      grade: function (v) {
+        return v <= 2 ? okG("压力可控") :
+          v === 3 ? warnG("压力中等，注意劳逸结合") :
+          warnG("压力较大，长期高压影响血压与睡眠，请安排放松与倾诉");
+      } },
+    { key: "period", name: "经期记录", unit: "", group: "生活打卡", decimals: 0, rangeText: "记录开始日（填 1）便于看周期",
+      grade: function () { return { level: "unknown", label: "已记录", note: "经期开始日已记录，可在历史中回看周期" }; } },
+    { key: "alt", name: "谷丙转氨酶 ALT", unit: "U/L", group: "体检化验", decimals: 0, rangeText: "男 ≤ 40 / 女 ≤ 35",
+      grade: function (v, ctx) {
+        var hi = ctx.sex === "female" ? 35 : 40;
+        return v > hi * 3 ? dangerG("ALT 明显升高，提示肝细胞损伤可能，请尽快就医") :
+          v > hi ? warnG("ALT 轻度升高，戒酒、清淡饮食后复查") :
+          okG("ALT 正常");
+      } },
+    { key: "ast", name: "谷草转氨酶 AST", unit: "U/L", group: "体检化验", decimals: 0, rangeText: "男 ≤ 40 / 女 ≤ 35",
+      grade: function (v, ctx) {
+        var hi = ctx.sex === "female" ? 35 : 40;
+        return v > hi * 3 ? dangerG("AST 明显升高，请尽快就医评估") :
+          v > hi ? warnG("AST 轻度升高，注意休息、戒酒后复查") :
+          okG("AST 正常");
+      } },
+    { key: "creatinine", name: "肌酐", unit: "µmol/L", group: "体检化验", decimals: 0, rangeText: "男 57–111 / 女 41–81",
+      grade: function (v, ctx) {
+        var hi = ctx.sex === "female" ? 81 : 111;
+        return v > hi * 1.5 ? dangerG("肌酐明显升高，提示肾功能可能受损，请尽快就医") :
+          v > hi ? warnG("肌酐偏高，多饮水、避免肾毒性药物，复查肾功能") :
+          okG("肌酐在参考范围内");
+      } },
+    { key: "tsh", name: "促甲状腺激素 TSH", unit: "mIU/L", group: "体检化验", decimals: 2, rangeText: "0.27–4.2",
+      grade: function (v) {
+        return (v > 10 || v < 0.1) ? dangerG("TSH 明显异常，提示甲状腺功能问题可能，请就医评估") :
+          v > 4.2 ? warnG("TSH 偏高，结合 FT4 一起看，建议内分泌科咨询") :
+          v >= 0.27 ? okG("TSH 在参考范围内") :
+          warnLowG("TSH 偏低，结合 FT4 一起看，建议内分泌科咨询");
+      } }
+  ];
+  var METRIC_MAP = {};
+  METRICS.forEach(function (m) { METRIC_MAP[m.key] = m; });
+
+  function gradeBmi(bmi) {
+    if (bmi >= 28) return dangerG("BMI ≥28 为肥胖，心血管与代谢风险明显升高，建议制定减重计划");
+    if (bmi >= 24) return warnG("BMI 24–27.9 为超重，注意饮食与运动");
+    if (bmi >= 18.5) return okG("BMI 在健康范围（18.5–23.9）");
+    return warnLowG("BMI 偏低（消瘦），注意营养均衡");
+  }
+
+  /* 原版 9 个档案标签（key ↔ 展示名） */
+  var CONDITIONS_OPTIONS = [
+    { key: "hypertension", label: "高血压" },
+    { key: "hyperlipidemia", label: "高血脂" },
+    { key: "diabetes", label: "糖尿病/血糖高" },
+    { key: "gout", label: "高尿酸/痛风" },
+    { key: "fatty_liver", label: "脂肪肝" },
+    { key: "kidney", label: "肾功能问题" },
+    { key: "thyroid", label: "甲状腺问题" },
+    { key: "obesity", label: "肥胖/减重中" },
+    { key: "none", label: "以上都没有" }
+  ];
+  var TAG_TO_CONCERN = {
+    "高血压": "hypertension", "高血脂": "hyperlipidemia", "糖尿病/血糖高": "diabetes",
+    "高尿酸/痛风": "gout", "脂肪肝": "fatty_liver", "肾功能问题": "kidney",
+    "甲状腺问题": "thyroid", "肥胖/减重中": "obesity"
+  };
+
+  var REMINDER_KINDS = [
+    { key: "medication", label: "用药提醒" },
+    { key: "measure", label: "测量提醒" },
+    { key: "recheck", label: "复查提醒" },
+    { key: "water", label: "饮水提醒" },
+    { key: "move", label: "久坐/运动提醒" },
+    { key: "custom", label: "自定义" }
+  ];
+  var WEEKDAY_LABELS = ["一", "二", "三", "四", "五", "六", "日"];
+
+  var FOODS = [{"name":"燕麦","cat":"主食谷物","purine":25,"gi":"中","sodium":"低","fat":"低","sugar":"低","note":"富含 β-葡聚糖，有助胆固醇管理"},{"name":"糙米","cat":"主食谷物","purine":30,"gi":"中","sodium":"低","fat":"低","sugar":"低","note":"比白米保留更多膳食纤维，升糖更慢"},{"name":"白米饭","cat":"主食谷物","purine":20,"gi":"高","sodium":"低","fat":"低","sugar":"低","note":"精制主食，升糖快，注意份量"},{"name":"白面条/馒头","cat":"主食谷物","purine":20,"gi":"高","sodium":"中","fat":"低","sugar":"低","note":"精制面粉制品，升糖快"},{"name":"全麦面包","cat":"主食谷物","purine":25,"gi":"中","sodium":"中","fat":"低","sugar":"低","note":"纤维多于白面包，注意配料表含糖量"},{"name":"玉米","cat":"主食谷物","purine":15,"gi":"中","sodium":"低","fat":"低","sugar":"中","note":"粗粮代表，含叶黄素"},{"name":"红薯","cat":"主食谷物","purine":15,"gi":"中","sodium":"低","fat":"低","sugar":"中","note":"膳食纤维丰富，替代部分主食"},{"name":"荞麦","cat":"主食谷物","purine":30,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"升糖慢，含芦丁"},{"name":"鸡蛋","cat":"蛋奶豆","purine":25,"gi":"低","sodium":"低","fat":"中","sugar":"低","note":"优质蛋白，嘌呤低"},{"name":"牛奶（低脂）","cat":"蛋奶豆","purine":15,"gi":"低","sodium":"低","fat":"低","sugar":"中","note":"补钙，有研究提示有助尿酸排泄"},{"name":"无糖酸奶","cat":"蛋奶豆","purine":15,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"含益生菌，选无糖款"},{"name":"豆腐","cat":"蛋奶豆","purine":55,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"植物蛋白，嘌呤中等，痛风缓解期可适量"},{"name":"黄豆/豆浆（无糖）","cat":"蛋奶豆","purine":130,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"嘌呤偏高，痛风发作期避免"},{"name":"鸡胸肉","cat":"肉类","purine":140,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"高蛋白低脂，嘌呤中等，注意份量"},{"name":"瘦牛肉","cat":"肉类","purine":105,"gi":"低","sodium":"低","fat":"中","sugar":"低","note":"补铁，嘌呤中等"},{"name":"猪五花肉","cat":"肉类","purine":130,"gi":"低","sodium":"低","fat":"高","sugar":"低","note":"饱和脂肪高，血脂高者少吃"},{"name":"动物内脏（肝/腰子）","cat":"肉类","purine":300,"gi":"低","sodium":"中","fat":"中","sugar":"低","note":"嘌呤与胆固醇都很高"},{"name":"香肠/腊肉/火腿","cat":"肉类","purine":110,"gi":"低","sodium":"高","fat":"高","sugar":"低","note":"加工肉：高钠高脂，含亚硝酸盐"},{"name":"浓肉汤/火锅汤底","cat":"肉类","purine":250,"gi":"低","sodium":"高","fat":"中","sugar":"低","note":"嘌呤大量溶入汤中，痛风大忌"},{"name":"三文鱼","cat":"水产","purine":120,"gi":"低","sodium":"低","fat":"中","sugar":"低","note":"富含 Omega-3，对血脂友好"},{"name":"鲈鱼/鳕鱼","cat":"水产","purine":110,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"低脂优质蛋白"},{"name":"沙丁鱼/凤尾鱼","cat":"水产","purine":350,"gi":"低","sodium":"中","fat":"中","sugar":"低","note":"嘌呤极高，痛风者避免"},{"name":"虾","cat":"水产","purine":140,"gi":"低","sodium":"中","fat":"低","sugar":"低","note":"嘌呤中高，痛风缓解期少量"},{"name":"贝类（蛤蜊/扇贝）","cat":"水产","purine":200,"gi":"低","sodium":"中","fat":"低","sugar":"低","note":"嘌呤高，尿酸高者避免"},{"name":"海带/紫菜","cat":"水产","purine":90,"gi":"低","sodium":"中","fat":"低","sugar":"低","note":"含碘，甲状腺问题者遵医嘱"},{"name":"西兰花","cat":"蔬菜","purine":30,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"高纤维高维 C，嘌呤低"},{"name":"菠菜","cat":"蔬菜","purine":55,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"嘌呤中等但植物嘌呤影响小，焯水后吃"},{"name":"冬瓜","cat":"蔬菜","purine":10,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"低热量，利水，适合三高人群"},{"name":"黄瓜","cat":"蔬菜","purine":10,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"低热量低嘌呤"},{"name":"番茄","cat":"蔬菜","purine":10,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"含番茄红素，嘌呤低"},{"name":"芹菜","cat":"蔬菜","purine":15,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"高钾高纤维，常被推荐给血压偏高者"},{"name":"苦瓜","cat":"蔬菜","purine":10,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"升糖极低，常被推荐给血糖偏高者"},{"name":"洋葱","cat":"蔬菜","purine":10,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"含硫化物，对心血管友好"},{"name":"香菇（干）","cat":"蔬菜","purine":210,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"干香菇嘌呤高，鲜香菇约 45，痛风者注意"},{"name":"木耳","cat":"蔬菜","purine":15,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"膳食纤维丰富"},{"name":"苹果","cat":"水果","purine":15,"gi":"低","sodium":"低","fat":"低","sugar":"中","note":"果胶丰富，升糖较慢"},{"name":"蓝莓","cat":"水果","purine":10,"gi":"低","sodium":"低","fat":"低","sugar":"中","note":"花青素丰富，含糖量相对低"},{"name":"樱桃","cat":"水果","purine":15,"gi":"低","sodium":"低","fat":"低","sugar":"中","note":"有研究提示有助降低痛风发作风险"},{"name":"香蕉","cat":"水果","purine":10,"gi":"中","sodium":"低","fat":"低","sugar":"中","note":"高钾，血压偏高者友好；血糖高者控制份量"},{"name":"西瓜","cat":"水果","purine":10,"gi":"高","sodium":"低","fat":"低","sugar":"中","note":"升糖快，血糖高者少量"},{"name":"榴莲","cat":"水果","purine":15,"gi":"中","sodium":"低","fat":"中","sugar":"高","note":"热量与糖都高"},{"name":"核桃","cat":"坚果油脂","purine":25,"gi":"低","sodium":"低","fat":"高","sugar":"低","note":"不饱和脂肪，每天一小把（约 10g）即可"},{"name":"橄榄油","cat":"坚果油脂","purine":0,"gi":"低","sodium":"低","fat":"高","sugar":"低","note":"单不饱和脂肪，替代动物油；仍需控制总量"},{"name":"猪油/黄油","cat":"坚果油脂","purine":0,"gi":"低","sodium":"低","fat":"高","sugar":"低","note":"饱和脂肪高，血脂高者避免"},{"name":"咸菜/泡菜","cat":"调味加工","purine":20,"gi":"低","sodium":"高","fat":"低","sugar":"低","note":"钠含量极高，血压高者避免"},{"name":"酱油/蚝油","cat":"调味加工","purine":25,"gi":"低","sodium":"高","fat":"低","sugar":"中","note":"隐形钠大户，烹调时减量"},{"name":"辣椒酱/豆瓣酱","cat":"调味加工","purine":30,"gi":"低","sodium":"高","fat":"中","sugar":"低","note":"高钠，部分含油多"},{"name":"含糖饮料（可乐/果汁）","cat":"饮品","purine":5,"gi":"高","sodium":"低","fat":"低","sugar":"高","note":"果糖促进尿酸生成，血糖血脂大敌"},{"name":"啤酒","cat":"饮品","purine":80,"gi":"中","sodium":"低","fat":"低","sugar":"中","note":"酒精抑制尿酸排泄，痛风大忌"},{"name":"白酒/烈酒","cat":"饮品","purine":5,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"酒精伤肝、升甘油三酯、影响尿酸排泄"},{"name":"白开水","cat":"饮品","purine":0,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"尿酸高者每日饮水 2000ml 以上有助排泄（肾功能异常者遵医嘱）"},{"name":"绿茶（淡）","cat":"饮品","purine":20,"gi":"低","sodium":"低","fat":"低","sugar":"低","note":"无糖茶饮可替代含糖饮料，注意别太浓影响睡眠"},{"name":"蛋糕/奶茶等甜点","cat":"甜点零食","purine":10,"gi":"高","sodium":"低","fat":"中","sugar":"高","note":"添加糖与反式脂肪风险，血糖血脂大敌"},{"name":"薯片/油炸零食","cat":"甜点零食","purine":15,"gi":"高","sodium":"高","fat":"高","sugar":"低","note":"高油高钠高热量"}];
+
+  /* 饮食引擎（原版 judgeFood 逐字移植） */
+  function judgeFood(food, concerns) {
+    var bad = [], good = [];
+    concerns.forEach(function (c) {
+      if (c === "gout") {
+        if (food.purine >= 150) bad.push("嘌呤很高（约 " + food.purine + "mg/100g），会升高尿酸");
+        else if (food.purine >= 100) bad.push("嘌呤偏高（约 " + food.purine + "mg/100g），尿酸高时少吃");
+        if (food.name.indexOf("啤酒") >= 0 || food.name.indexOf("白酒") >= 0) bad.push("酒精会抑制尿酸排泄");
+        if (food.sugar === "高") bad.push("果糖会促进尿酸生成");
+        if (food.purine <= 30 && (food.cat === "蔬菜" || food.cat === "水果" || food.cat === "蛋奶豆")) good.push("嘌呤低，适合尿酸偏高时吃");
+        if (food.name === "樱桃") good.push("有研究提示有助降低痛风发作风险");
+        if (food.name === "白开水") good.push("多饮水有助尿酸排泄");
+        if (food.name.indexOf("牛奶") >= 0) good.push("低脂奶有助尿酸排泄");
+      }
+      if (c === "diabetes") {
+        if (food.gi === "高") bad.push("升糖快，不利血糖控制");
+        if (food.sugar === "高") bad.push("含糖量高，血糖会明显波动");
+        if (food.gi === "低" && food.sugar === "低" && food.cat !== "饮品") good.push("升糖慢，适合血糖偏高时吃");
+        if (food.name === "苦瓜" || food.name === "燕麦" || food.name === "荞麦") good.push("常被推荐给血糖偏高人群");
+      }
+      if (c === "hypertension") {
+        if (food.sodium === "高") bad.push("钠含量高，会升高血压");
+        if (food.name === "芹菜" || food.name === "香蕉") good.push("高钾食物有助钠排出，对血压友好");
+        if (food.sodium === "低" && food.cat === "蔬菜") good.push("低钠高纤维，对血压友好");
+      }
+      if (c === "hyperlipidemia" || c === "fatty_liver") {
+        if (food.fat === "高" && food.name !== "核桃" && food.name !== "橄榄油") bad.push("脂肪含量高，不利血脂与脂肪肝");
+        if (food.sugar === "高") bad.push("糖分高，会转化为甘油三酯");
+        if (food.name.indexOf("白酒") >= 0 || food.name.indexOf("啤酒") >= 0) bad.push("酒精直接加重脂肪肝、升高甘油三酯");
+        if (food.name === "三文鱼") good.push("Omega-3 有助降低甘油三酯");
+        if (food.name === "燕麦") good.push("β-葡聚糖有助胆固醇管理");
+        if (food.fat === "低" && food.cat === "蔬菜") good.push("低脂高纤维，适合血脂偏高时多吃");
+      }
+      if (c === "obesity") {
+        if (food.fat === "高" || food.sugar === "高") bad.push("热量密度高，不利减重");
+        if (food.fat === "低" && food.sugar === "低" && food.cat === "蔬菜") good.push("低热量高饱腹感，适合减重期");
+      }
+      if (c === "kidney") {
+        if (food.sodium === "高") bad.push("肾功能异常时需严格限钠");
+        if (food.name.indexOf("内脏") >= 0) bad.push("肾功能异常时应限制高嘌呤高磷食物（具体遵医嘱）");
+      }
+      if (c === "thyroid") {
+        if (food.name.indexOf("海带") >= 0) bad.push("碘含量高，甲状腺问题者请遵医嘱决定是否食用");
+      }
+    });
+    var tier = bad.length > 0 ? "avoid" : good.length > 0 ? "more" : "moderate";
+    return { food: food, tier: tier, reasons: tier === "avoid" ? bad : tier === "more" ? good : [food.note] };
+  }
+
+  /* 日常注意事项引擎（原版 buildDailyNotes 逐字移植；入参为病史标签 key 数组 + 异常项） */
+  function buildDailyNotes(conditions, abnormal) {
+    var notes = [];
+    function has(k) { return conditions.indexOf(k) >= 0; }
+    function ab(name) { return abnormal.some(function (a) { return a.metricName.indexOf(name) >= 0 && a.level !== "normal"; }); }
+    notes.push({ tag: "作息", title: "23 点前入睡，保证 7–9 小时睡眠", detail: "熬夜会直接推高血压、血糖和食欲，固定作息是所有慢病管理的基础。" });
+    notes.push({ tag: "运动", title: "每天至少 30 分钟快走（约 6000 步以上）", detail: "中等强度有氧运动（快走、慢跑、游泳、骑行）每周累计 ≥150 分钟；运动前后注意补水。" });
+    notes.push({ tag: "饮水", title: "全天分次饮水约 1500–2000ml", detail: "不要一次猛灌；晨起一杯水，餐间少量多次。肾功能异常、心衰者请按医嘱控制饮水量。" });
+    if (has("hypertension") || ab("收缩压") || ab("舒张压")) {
+      notes.push({ tag: "血压", title: "每日固定时间测血压并记录", detail: "晨起排尿后、服药前测一次，晚餐前再测一次；测前静坐 5 分钟，袖带与心脏同高。每日食盐 <5g，戒烟限酒。" });
+      notes.push({ tag: "血压", title: "起身动作放慢", detail: "起床、起立时先缓一缓，防体位性低血压头晕跌倒。" });
+    }
+    if (has("diabetes") || ab("血糖") || ab("糖化")) {
+      notes.push({ tag: "血糖", title: "主食定量、粗细搭配，先吃菜再吃饭", detail: "每餐主食约一拳，蔬菜占一半；进餐顺序“汤/菜→肉→主食”可明显压低餐后血糖峰值。" });
+      notes.push({ tag: "血糖", title: "按计划测血糖并记录", detail: "新近血糖不稳时建议测空腹 + 餐后 2 小时；外出随身带糖块，防低血糖。" });
+    }
+    if (has("gout") || ab("尿酸")) {
+      notes.push({ tag: "尿酸", title: "戒酒、多喝水、不喝含糖饮料", detail: "酒精（尤其啤酒）和果糖是尿酸两大推手；每日饮水 2000ml 以上有助排泄（肾功能异常者遵医嘱）。" });
+      notes.push({ tag: "尿酸", title: "急性发作期：休息、抬高患肢、别热敷", detail: "发作时不要按摩热敷，可冷敷缓解；是否用药请遵医嘱，不要自行加减医生开的药。" });
+    }
+    if (has("hyperlipidemia") || has("fatty_liver") || ab("胆固醇") || ab("甘油三酯")) {
+      notes.push({ tag: "血脂", title: "少油少糖，烹调多蒸煮炖、少煎炸", detail: "每日烹调油 25g 左右；戒含糖饮料和酒，甘油三酯对这两样最敏感。脂肪肝者建议减重 5%–10%。" });
+    }
+    if (has("kidney") || ab("肌酐")) {
+      notes.push({ tag: "肾脏", title: "慎用止痛药与不明保健品，及时复查肾功能", detail: "止痛药等药物、成分不明的中草药和保健品都可能伤肾；本助手不推荐任何药物和保健品，用药前先咨询医生。" });
+    }
+    if (has("thyroid") || ab("TSH")) {
+      notes.push({ tag: "甲状腺", title: "按医嘱定期复查甲功", detail: "TSH 异常时一般 4–6 周复查一次甲功全套（含 FT4），不要自行停药或改剂量。" });
+    }
+    notes.push({ tag: "复查", title: "异常指标 2–4 周内复查一次", detail: "单次异常先别慌：同条件复测确认；连续两次异常或达到“异常”分级，请尽快到医院就诊评估。" });
+    notes.push({ tag: "用药", title: "用药只按医嘱，本工具只做提醒", detail: "在“提醒”里设置服药时间即可；任何加药、换药、停药都必须由医生决定。" });
+    notes.push({ tag: "眼睛", title: "用眼 20-20-20", detail: "看屏幕 20 分钟，抬头看 20 英尺（约 6 米）外 20 秒；每天户外活动有助缓解视疲劳。" });
+    notes.push({ tag: "久坐", title: "每坐 1 小时起身活动 3–5 分钟", detail: "久坐与血压、血糖、腰围都相关，接水、走动、拉伸都可以。" });
+    return notes;
+  }
+
+  /* 建议引擎（原版 buildAdviceSections 逐字移植） */
+  function buildAdviceSections(conditions, abnormal, age) {
+    function has(k) { return conditions.indexOf(k) >= 0; }
+    function ab(name) { return abnormal.some(function (a) { return a.metricName.indexOf(name) >= 0 && a.level !== "normal"; }); }
+    var anyDanger = abnormal.some(function (a) { return a.level === "danger"; });
+
+    var exercise = [
+      { title: "以快走为主：每天 30 分钟左右", detail: "可以一次走完，也可以拆成 3 次、每次 10 分钟，效果一样。走路时能正常说话、微微出汗，就是合适的强度；每周至少 5 天。饭后别马上躺，先在屋里慢慢走几分钟。" },
+      { title: "安全第一：热身、结伴、防跌倒", detail: "出门前活动 5 分钟手脚再走，穿防滑的鞋，尽量结伴或带上手机；天热避开正午，天冷穿暖和。运动中出现胸闷、头晕、心慌，立刻停下坐着休息，不要硬撑。" }
+    ];
+    if (has("hypertension") || ab("收缩压") || ab("舒张压")) exercise.push({ title: "血压偏高时：别憋气用力，别清晨猛练", detail: "搬重物、使劲拎东西这类憋气用力的动作会让血压一下子冲高，先避开；早上刚起床血压本来就偏高，不要空腹剧烈运动。先从慢走开始，等血压平稳了再慢慢加量。" });
+    if (has("diabetes") || ab("血糖") || ab("糖化")) exercise.push({ title: "饭后散步 30 分钟，压血糖最管用", detail: "每餐饭后过 30–60 分钟，出去慢慢走 15–30 分钟，餐后血糖能明显压下来。出门兜里揣两块糖：万一头晕、冒冷汗（可能是低血糖），先吃糖、坐下休息。脚上有破口时别长时间走路。" });
+    if (has("gout") || ab("尿酸")) exercise.push({ title: "痛风发作时：那只脚要休息", detail: "发作的关节别运动它、别按摩、别热敷，抬高休息。不发作的时候正常快走没问题，运动完多喝水帮尿酸排出去；别突然加大运动量，猛练反而容易诱发发作。" });
+    if (has("obesity") || ab("腰围") || ab("体重")) exercise.push({ title: "体重偏大：先选不伤膝盖的运动", detail: "快走、游泳、骑固定单车都比跑跳护关节。目标先定小一点：每天比现在多走 1000 步，能坚持两周再往上加，慢慢来比猛练更能长久。" });
+    if (has("kidney") || ab("肌酐")) exercise.push({ title: "肾脏不好：以不累为准", detail: "散步、太极这类轻缓的为主，运动完第二天不觉得乏，就是量合适；不要追求大汗淋漓，累了就歇。" });
+    if (has("hyperlipidemia") || has("fatty_liver") || ab("胆固醇") || ab("甘油三酯")) exercise.push({ title: "血脂、脂肪肝：有氧运动最对路", detail: "每周累计 150 分钟以上的快走或游泳，对降甘油三酯、减脂肪肝帮助最大；再配合少油少糖，比单靠忌口效果稳得多。" });
+    if (age !== null && age !== undefined && age >= 70) exercise.push({ title: "练练平衡，防跌倒", detail: "扶着椅背单脚站，每次 10–20 秒、两边换着来；也可以打打太极、八段锦，动作慢、对关节友好，还能练稳当。" });
+
+    var sleep = [
+      { title: "固定时间睡、固定时间起", detail: "比如晚上 11 点前上床、早上 6–7 点起床，周末也别差太多。生物钟稳了，睡眠和第二天的血压、血糖都会更稳。" },
+      { title: "午睡别超过 30 分钟，别晚于下午 3 点", detail: "午睡睡太久、太晚，晚上反而睡不着。定个闹钟，小眯一会儿就起来活动活动。" },
+      { title: "睡前 1 小时：少看手机，灯光调暗", detail: "下午 3 点以后不喝浓茶和咖啡；睡前别看让人激动的内容，泡个脚、听听戏，身体放松下来更容易睡着。" },
+      { title: "起夜先坐一分钟，床边留盏小灯", detail: "半夜起来先在床边坐一分钟再下地，防头晕跌倒；床边到厕所的路上留一盏小夜灯，看得清才走得稳。" }
+    ];
+    if (has("hypertension") || ab("收缩压") || ab("舒张压")) sleep.push({ title: "打呼噜严重、睡着憋醒，要去查一查", detail: "睡不好会让第二天血压更高。如果打呼噜声音很大、睡着会憋醒、白天总犯困，建议去医院查一下睡眠呼吸，心里有数。" });
+    if (ab("睡眠")) sleep.push({ title: "最近睡眠记录不太好，先从作息改起", detail: "先把起床时间固定住、午睡缩短，坚持两周看看。要是连续两周还是睡不好，去医院跟医生聊聊，别自己乱吃助眠的东西。" });
+
+    var habits = [];
+    if (has("kidney") || ab("肌酐")) habits.push({ title: "喝水按医生说的量，别多也别渴着", detail: "肾功能异常时饮水量要听医生的：全天分次小口喝，不要一次猛灌，也不要为了少上厕所就不喝水。" });
+    else if (has("gout") || ab("尿酸")) habits.push({ title: "每天喝水 2000ml 以上，分次喝", detail: "水喝够了，尿酸才排得出去。晨起先喝一杯，白天每隔一两个小时喝几口；白开水最好，不喝含糖饮料、不喝酒。" });
+    else habits.push({ title: "全天分次饮水约 1500–2000ml", detail: "不要一次猛灌：晨起一杯水，餐间少量多次。白开水最稳妥，少喝含糖饮料。" });
+    habits.push({ title: "每坐 1 小时，起身活动 3–5 分钟", detail: "久坐和血压、血糖、腰围都有关。接杯水、走到窗边站一会儿、伸伸懒腰都可以，关键是别一坐大半天。" });
+    habits.push({ title: "天冷护好血压：慢起身、穿暖和", detail: "冷天血压容易往上蹿：晨起先在被窝里活动活动手脚再下床，出门戴上帽子围巾。洗澡水别太烫（38–40℃就行）、时间别太长，浴室里放块防滑垫。" });
+    habits.push({ title: "心情：每天留一点高兴事", detail: "听听戏、养养花、给老朋友打个电话，闷着的心事跟儿女说说，别一个人硬扛。要是连着两周都提不起劲、吃不下睡不香，去医院聊聊，不丢人。" });
+    habits.push({ title: "烟尽量戒，酒能不喝就不喝", detail: "烟对血管的伤害最直接；酒会推高血压、血糖、尿酸和甘油三酯——尤其尿酸高、有脂肪肝时，酒是明确要躲开的。一下戒不掉就先减量，慢慢来。" });
+    if (has("diabetes") || ab("血糖") || ab("糖化")) {
+      habits.push({ title: "糖尿病：每天看一眼脚", detail: "每天看看脚底有没有破皮、水泡、红肿；洗脚水先用手试温度（脚感觉迟钝，容易烫伤），擦干后穿宽松的棉袜和软底鞋。脚上有伤口迟迟不好，要及时去医院。" });
+      habits.push({ title: "认真刷牙，牙好才能吃好", detail: "血糖高时牙龈容易发炎。早晚刷牙、饭后漱口，牙不好好吃饭受影响，血糖也跟着不稳；每半年到一年看一次牙医。" });
+    }
+
+    var recheck = [
+      { title: "每年一次全面体检别落下", detail: "血压、血糖、血脂、肝肾功能这些基础项每年查一次，报告留好，和去年的比一比，趋势比单次数字更说明问题。" }
+    ];
+    if (has("hypertension") || ab("收缩压") || ab("舒张压")) recheck.push({ title: "血压：在家连测 7 天，记下来给医生看", detail: "早晚各测一次（晨起排尿后、晚餐前），连测 7 天取平均。要是平均值总在高位，2 周内去医院让医生看看，别自己等它降下来。" });
+    if (has("diabetes") || ab("血糖") || ab("糖化")) recheck.push({ title: "血糖：糖化血红蛋白每 3 个月查一次", detail: "糖化血红蛋白是近三个月血糖的“平均账”，最能说明控制得好不好。平时每周挑 2–3 天测空腹和餐后 2 小时血糖，记下来复诊时带上。" });
+    if (has("hyperlipidemia") || has("fatty_liver") || ab("胆固醇") || ab("甘油三酯") || ab("低密度") || ab("高密度")) recheck.push({ title: "血脂：3–6 个月复查一次", detail: "调整饮食和运动后，3–6 个月复查一次血脂看看变化；脂肪肝可以顺带做个腹部超声（一般一年一次）。" });
+    if (has("gout") || ab("尿酸")) recheck.push({ title: "尿酸：1–3 个月复查一次", detail: "尿酸降下来需要时间，1–3 个月复查一次看趋势。发作越来越频繁，或者长了痛风石，要去医院让医生调方案，方案由医生定。" });
+    if (has("thyroid") || ab("TSH")) recheck.push({ title: "甲状腺：TSH 异常时 4–6 周复查甲功", detail: "复查一般查甲功全套（TSH、FT4 等），按医生定的节奏来，不要自己停药或改剂量。" });
+    if (has("kidney") || ab("肌酐")) recheck.push({ title: "肾功能：按医生定的节奏复查，别拖", detail: "肌酐、尿常规这些要定期查；每次复诊把正在吃的所有药（包括别人推荐的偏方、保健品）都告诉医生，有些东西会伤肾。" });
+    if (ab("谷丙") || ab("谷草")) recheck.push({ title: "肝功能：1–3 个月复查一次", detail: "转氨酶偏高时 1–3 个月复查一次肝功能；这段时间别喝酒、别乱吃药和保健品，给肝减负。" });
+    if (ab("体重") || ab("腰围") || has("obesity")) recheck.push({ title: "体重腰围：看趋势，不看单日", detail: "每周固定一天晨起空腹称体重，每月量一次腰围。一个月能稳稳减下 1–2 斤就是好进展，别追求掉得快。" });
+    if (anyDanger) recheck.push({ title: "有指标到了「危险」：这几天就去医院", detail: "别等到复查的日子：让家里人陪您去医院，让医生当面看看，查清楚了大家都安心。去之前把这段时间的记录带上。" });
+    recheck.push({ title: "出现这些情况：别观察，立即就医", detail: "胸痛、喘不上气、说话不利索、半边身子没劲、意识不清、突然晕倒——别等、别先问任何人，立即拨打急救电话或让家人送医院。" });
+
+    return { exercise: exercise, sleep: sleep, habits: habits, recheck: recheck };
+  }
+
+  /* ================= 通用小工具 ================= */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var DISCLAIMER_SHORT = "本工具仅提供健康管理参考，不提供医疗诊断与处方；指标异常请及时就医。";
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  function fmtDay(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + "/" + d.getDate();
+  }
+  function profile() { return state.profile || { name: "", age: null, sex: null, height: null, city: "", allergies: "", tags: [] }; }
+  function sexKey() { var s = profile().sex; return s === "女" ? "female" : s === "男" ? "male" : ""; }
+  function recordsDesc() {
+    return state.records.slice().sort(function (a, b) { return b.ts - a.ts; });
+  }
+  function recordsOf(type) {
+    return recordsDesc().filter(function (r) { return r.type === type; });
+  }
+  function latestOf(type) { var r = recordsOf(type); return r.length ? r[0] : null; }
+  function latestMap() {
+    var map = {};
+    recordsDesc().forEach(function (r) { if (!map[r.type]) map[r.type] = r; });
+    return map;
+  }
+
+  /* 判读（原版 gradeOf：体重结合身高算 BMI） */
+  function gradeOf(rec) {
+    var def = METRIC_MAP[rec.type];
+    var p = profile();
+    if (!def) return { level: "unknown", label: "已记录", note: "" };
+    if (rec.type === "weight") {
+      if (p.height) {
+        var bmi = rec.value / Math.pow(p.height / 100, 2);
+        var g = gradeBmi(bmi);
+        return { level: g.level, label: g.label, note: "体重指数 BMI 是 " + bmi.toFixed(1) + "（就是用体重和身高算出来的胖瘦数，18.5–23.9 之间正好）。" + g.note };
+      }
+      return { level: "unknown", label: "已记录", note: "填写身高后可自动计算 BMI 判读" };
+    }
+    return def.grade(rec.value, { sex: sexKey() });
+  }
+  function levelColor(level) {
+    if (level === "normal") return "var(--accent)";
+    if (level === "warn") return "var(--warn)";
+    if (level === "danger") return "var(--danger)";
+    return "var(--dim)";
+  }
+  function verdictWord(grade) {
+    if (grade.level === "normal") return "正常";
+    if (grade.level === "danger") return "危险";
+    if (grade.level === "warn") return grade.label.indexOf("偏低") >= 0 ? "偏低" : "偏高";
+    return "已记录";
+  }
+  function verdictSymbol(grade) {
+    if (grade.level === "normal") return "✓";
+    if (grade.level === "danger") return "⚠";
+    if (grade.level === "warn") return grade.label.indexOf("偏低") >= 0 ? "↓" : "↑";
+    return "·";
+  }
+  function badgeVariant(level) {
+    return level === "normal" ? "badge-normal" : level === "warn" ? "badge-warn" : level === "danger" ? "badge-danger" : "badge-unknown";
+  }
+  function statusBadgeHTML(grade, cls) {
+    return '<span class="badge ' + badgeVariant(grade.level) + (cls ? " " + cls : "") + '"><span aria-hidden="true">' + verdictSymbol(grade) + "</span>" + verdictWord(grade) + "</span>";
+  }
+  function labelBadgeHTML(grade, cls) {
+    return '<span class="badge ' + badgeVariant(grade.level) + (cls ? " " + cls : "") + '">' + esc(grade.label) + "</span>";
+  }
+
+  /* 连续异常次数（原版 abnormalStreak） */
+  function abnormalStreak(type) {
+    var rows = recordsOf(type);
+    var streak = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var g = gradeOf(rows[i]);
+      if (g.level === "warn" || g.level === "danger") streak += 1;
+      else break;
+    }
+    return streak;
+  }
+  /* 关注项推导（原版 deriveConcerns） */
+  function deriveConcerns() {
+    var set = [];
+    var p = profile();
+    (p.tags || []).forEach(function (t) {
+      var k = TAG_TO_CONCERN[t];
+      if (k && set.indexOf(k) < 0) set.push(k);
+    });
+    var latest = latestMap();
+    function bad(key) {
+      var r = latest[key];
+      if (!r) return false;
+      var g = gradeOf(r);
+      return g.level === "warn" || g.level === "danger";
+    }
+    function add(k) { if (set.indexOf(k) < 0) set.push(k); }
+    if (bad("systolic") || bad("diastolic")) add("hypertension");
+    if (bad("glucose_fasting") || bad("glucose_post") || bad("hba1c")) add("diabetes");
+    if (bad("tc") || bad("tg") || bad("ldl") || bad("hdl")) add("hyperlipidemia");
+    if (bad("uric_acid")) add("gout");
+    if (bad("weight")) add("obesity");
+    return set;
+  }
+  function conditionKeys() {
+    var out = [];
+    (profile().tags || []).forEach(function (t) {
+      var k = TAG_TO_CONCERN[t];
+      if (k && out.indexOf(k) < 0) out.push(k);
+    });
+    return out;
+  }
+  function abnormalForNotes() {
+    var latest = latestMap();
+    var out = [];
+    METRICS.forEach(function (m) {
+      var r = latest[m.key];
+      if (!r) return;
+      var g = gradeOf(r);
+      if (g.level === "warn" || g.level === "danger") out.push({ metricName: m.name, level: g.level });
+    });
+    return out;
+  }
+
+  /* ================= 关怀话术（原版口径） ================= */
+  function greetingWord(now) {
+    var h = now.getHours();
+    if (h < 6) return "夜深了";
+    if (h < 11) return "早上好";
+    if (h < 13) return "中午好";
+    if (h < 18) return "下午好";
+    return "晚上好";
+  }
+  var CARE_LINES = [
+    "今天也要好好吃饭、好好睡觉，身体是慢慢养出来的。",
+    "量血压前先坐稳歇五分钟，数才准，心也别急。",
+    "水要慢慢喝、一口一口喝，一天喝够六七杯就很好。",
+    "饭后别马上躺下，慢慢走一走，消食又稳血糖。",
+    "腿脚方便的话，今天出去晒晒太阳，心情也跟着亮堂。",
+    "药按医嘱吃、觉睡够，比什么都强。",
+    "心里有事别闷着，跟家里人多说说话。"
+  ];
+  function careLineForToday(now) {
+    var start = new Date(now.getFullYear(), 0, 0);
+    var dayIndex = Math.floor((now.getTime() - start.getTime()) / 86400000);
+    return CARE_LINES[dayIndex % CARE_LINES.length];
+  }
+  function seasonTip(now) {
+    var m = now.getMonth() + 1;
+    if (m === 12 || m <= 2) return "天冷了，血管遇冷容易收缩：早上起床别猛地坐起来，先在被窝里躺一会儿再慢慢起身；出门戴好帽子和围巾，晨起先量一次血压，心里有数。";
+    if (m <= 5) return "春天气温忽高忽低，衣服慢慢减、别着急换单衣；屋里多开窗通风，花粉多的日子出门戴个口罩，回来洗洗脸。";
+    if (m <= 8) return "天热出汗多，水要少量多次地喝，别等渴急了才喝；空调开到 26℃ 左右正好，别对着风口吹，夜里盖好肚子。";
+    return "秋天干燥，多吃点梨、银耳、百合这类润燥的；早晚凉了记得加件外套，贴秋膘别过量，清淡着吃更养人。";
+  }
+  var REMINDER_CARE = {
+    medication: "按时吃，身体才稳当，别自己改量哦。",
+    measure: "测之前先坐稳歇五分钟，数更准。",
+    recheck: "该复查啦，查一查，心里更踏实。",
+    water: "慢慢喝，一口一口来，不用急。",
+    move: "起来走两步，活动活动筋骨。",
+    custom: "别忘了哦，我们惦记您。"
+  };
+  function careLineForReminder(kind) { return REMINDER_CARE[kind] || REMINDER_CARE.custom; }
+  function kindLabel(kind) {
+    for (var i = 0; i < REMINDER_KINDS.length; i++) if (REMINDER_KINDS[i].key === kind) return REMINDER_KINDS[i].label;
+    return "";
+  }
+  function todayWeekday() {
+    var d = new Date().getDay();
+    return d === 0 ? 7 : d;
+  }
+  function reminderDueToday(r) {
+    if (r.enabled === false) return false;
+    if (r.days === "daily") return true;
+    return r.days.split(",").map(function (s) { return Number(s.trim()); }).indexOf(todayWeekday()) >= 0;
+  }
+  function daysLabel(days) {
+    if (days === "daily") return "每天";
+    return days.split(",").map(function (s) { return "周" + (WEEKDAY_LABELS[Number(s.trim()) - 1] || ""); }).join(" ");
+  }
+
+  /* ================= 苗头 / 跨指标提示（原版 buildTrendHints / buildCrossHints 移植） ================= */
+  var TREND_HINT_KEYS = {};
+  ["systolic", "diastolic", "pulse", "resting_hr", "glucose_fasting", "glucose_post", "hba1c", "tc", "tg", "ldl", "hdl", "uric_acid", "weight", "body_fat", "waist", "spo2", "temperature", "sleep_hours", "alt", "ast", "creatinine", "tsh"].forEach(function (k) { TREND_HINT_KEYS[k] = true; });
+  var TREND_MIN_DRIFT = {
+    systolic: 6, diastolic: 4, pulse: 6, resting_hr: 6,
+    glucose_fasting: 0.4, glucose_post: 0.6, hba1c: 0.3,
+    tc: 0.3, tg: 0.3, ldl: 0.25, hdl: 0.1, uric_acid: 30,
+    weight: 1, body_fat: 1.5, waist: 2, spo2: 1.5, temperature: 0.4,
+    sleep_hours: 1, alt: 8, ast: 8, creatinine: 10, tsh: 0.6
+  };
+  function buildTrendHints() {
+    var hints = [];
+    var all = recordsDesc();
+    METRICS.forEach(function (def) {
+      if (!TREND_HINT_KEYS[def.key]) return;
+      var rows = all.filter(function (r) { return r.type === def.key; })
+        .slice().sort(function (a, b) { return a.ts - b.ts; });
+      if (rows.length < 3) return;
+      var last = rows[rows.length - 1], prev = rows[rows.length - 2];
+      var last3 = rows.slice(-3);
+      var v = last3.map(function (r) { return r.value; });
+      var g = gradeOf(last);
+      var minDrift = TREND_MIN_DRIFT[def.key] !== undefined ? TREND_MIN_DRIFT[def.key] : Math.max(1, Math.abs(v[0] || 0) * 0.03);
+      if (g.level === "warn") {
+        var lowBad = def.key === "hdl" || def.key === "spo2";
+        var prevGrade = gradeOf(prev);
+        var newlyWarn = prevGrade.level === "normal" || prevGrade.level === "unknown";
+        var movedWorse = lowBad ? last.value < prev.value : last.value > prev.value;
+        if (newlyWarn || movedWorse) {
+          hints.push({
+            metric: def.key,
+            text: def.name + "最近一次是 " + last.value + def.unit + "，到了「" + (g.label.indexOf("偏低") >= 0 ? "偏低" : "偏高") + "」这一档，再往前一步就是危险线了。先别慌：第一，测的时候坐稳歇够五分钟；第二，过几天同一时间再测一次对照；第三，要是连着两次都这样，就把记录带去给医生看看。",
+            seq: catSeq(["m_" + def.key, "s_tr1_pre"], valueSeq(def, last.value), ["s_tr1_a", g.label.indexOf("偏低") >= 0 ? "v_low" : "v_high", "s_tr1_b"])
+          });
+        }
+        return;
+      }
+      var monoUp = v[0] < v[1] && v[1] < v[2];
+      var monoDown = v[0] > v[1] && v[1] > v[2];
+      var drift = Math.abs(v[2] - v[0]);
+      if ((monoUp || monoDown) && drift >= minDrift) {
+        hints.push({
+          metric: def.key,
+          text: def.name + "最近三次一次比一次" + (monoUp ? "高" : "低") + "（" + v.join(" → ") + def.unit + "），是个苗头，多留意，下次测的时候对照看看。",
+          seq: catSeq(["m_" + def.key, "s_tr2_pre", monoUp ? "cgao" : "cdi"], numSeq(v[0]), ["cbian"], numSeq(v[1]), ["cbian"], numSeq(v[2]), def.unit === "%" ? [] : (UNIT_CLIP[def.unit] ? [UNIT_CLIP[def.unit]] : null), ["s_tr2_post"])
+        });
+        return;
+      }
+      if (rows.length >= 6) {
+        var prev3 = rows.slice(-6, -3).map(function (r) { return r.value; });
+        function range(a) { return Math.max.apply(null, a) - Math.min.apply(null, a); }
+        var rLast = range(v), rPrev = range(prev3);
+        if ((rPrev > 0 && rLast > rPrev * 1.8) || (rPrev === 0 && rLast >= minDrift * 2)) {
+          hints.push({
+            metric: def.key,
+            text: def.name + "最近几次上上下下的幅度比之前明显大了。测的时候尽量固定时间、固定状态（比如晨起、饭前），数会更准、更好比。",
+            seq: ["m_" + def.key, "s_tr3"]
+          });
+        }
+      }
+    });
+    return hints.slice(0, 4);
+  }
+  function buildCrossHints() {
+    var hints = [];
+    var latest = latestMap();
+    var p = profile();
+    function bad(key) {
+      var r = latest[key];
+      if (!r) return null;
+      var g = gradeOf(r);
+      return (g.level === "warn" || g.level === "danger") ? { r: r } : null;
+    }
+    function badHigh(key) {
+      var r = latest[key];
+      if (!r) return null;
+      var g = gradeOf(r);
+      if (g.level !== "warn" && g.level !== "danger") return null;
+      if (g.label.indexOf("偏低") >= 0) return null;
+      return { r: r };
+    }
+    function phrase(key, r) {
+      var d = METRIC_MAP[key];
+      return (d ? d.name : key) + " " + r.value + (d ? d.unit : "");
+    }
+    var bp = bad("systolic") || bad("diastolic");
+    var bpKey = bad("systolic") ? "systolic" : "diastolic";
+    var bpHigh = badHigh("systolic") || badHigh("diastolic");
+    var bpHighKey = badHigh("systolic") ? "systolic" : "diastolic";
+    var glu = bad("glucose_fasting") || bad("hba1c");
+    var gluKey = bad("glucose_fasting") ? "glucose_fasting" : "hba1c";
+    if (bp && glu) {
+      hints.push({
+        key: "bp-glu",
+        text: "把两件事放一起看：您的" + phrase(bpKey, bp.r) + "、" + phrase(gluKey, glu.r) + "，最近都不在正常范围。先别慌，这两个一起偏，多半和吃、动、睡这些日常有关。咱们一步一步来：第一，这两周吃饭清淡些、主食少盛一点；第二，每天饭后慢慢走一走；第三，找个时间把这段时间的记录带给医生，让医生把血压和血糖一起评估。",
+        seq: catSeq(["s_cx1_pre"], phraseSeq(bpKey, bp.r), [GAP_ITEM], phraseSeq(gluKey, glu.r), ["s_cx1_post"])
+      });
+    }
+    var weightR = latest["weight"];
+    if (bpHigh && weightR && p.height) {
+      var bmi = weightR.value / Math.pow(p.height / 100, 2);
+      if (bmi >= 24) {
+        hints.push({
+          key: "bp-weight",
+          text: "体重和血压放一起看：您的体重指数 BMI 是 " + bmi.toFixed(1) + "（偏重了），" + phrase(bpHighKey, bpHigh.r) + "最近也偏高。体重往下走一点，血压常常跟着降，不用给自己太大压力：先从每天多走一千步、晚餐少吃两口开始，慢慢来。",
+          seq: catSeq(["s_cx2_pre", "s_cx2_bmi", "cshi"], numSeq(bmi.toFixed(1)), ["s_cx2_post"], phraseSeq(bpHighKey, bpHigh.r), ["s_cx2_tail"])
+        });
+      }
+    }
+    var ua = bad("uric_acid");
+    if (bpHigh && ua) {
+      hints.push({
+        key: "bp-ua",
+        text: "血压和尿酸一起看：" + phrase(bpHighKey, bpHigh.r) + "、" + phrase("uric_acid", ua.r) + "最近都偏高。这两个凑在一起，酒和咸口是共同的推手：第一，酒先停一停、菜做淡些；第二，每天分次喝够水；第三，下次复查时把两项一起查了，给医生一起看。",
+        seq: catSeq(["s_cx3_pre"], phraseSeq(bpHighKey, bpHigh.r), [GAP_ITEM], phraseSeq("uric_acid", ua.r), ["s_cx3_post"])
+      });
+    }
+    var lipidBad = [];
+    ["tc", "tg", "ldl", "hdl"].forEach(function (k) {
+      var b = bad(k);
+      if (b) lipidBad.push({ key: k, r: b.r });
+    });
+    if (lipidBad.length >= 2) {
+      var lipidSeq = catSeq(["s_cx4_pre"], numSeq(lipidBad.length), ["cxiang", "s_cx4_mid"]);
+      lipidBad.forEach(function (x, xi) {
+        if (xi && lipidSeq) lipidSeq.push(GAP_ITEM);
+        lipidSeq = catSeq(lipidSeq, phraseSeq(x.key, x.r));
+      });
+      lipidSeq = catSeq(lipidSeq, ["s_cx4_post"]);
+      hints.push({
+        key: "lipids",
+        text: "血脂里有 " + lipidBad.length + " 项一起偏了：" + lipidBad.map(function (x) { return phrase(x.key, x.r); }).join("、") + "。这类问题急不得，靠的是把油、糖、酒慢慢减下来，再多走动；过两三个月复查一次，看趋势往哪边走，比盯着一次数字强。",
+        seq: lipidSeq
+      });
+    }
+    return hints.slice(0, 2);
+  }
+  function streakCardsHTML() {
+    var html = "";
+    METRICS.forEach(function (m) {
+      var s = abnormalStreak(m.key);
+      if (s >= 2) {
+        html += '<div class="card-danger p-4"><p class="t-sm" style="line-height:28px;">别着急，也别自己吓自己：' + esc(m.name) + "已经连续 " + s + " 次不在正常范围了。量一次不准很常见，但连着几次都这样，咱们就让家里人陪您去医院看看，让医生帮着查一查，弄清楚了心里更踏实。</p></div>";
+      }
+    });
+    return html;
+  }
+  function hintsCardsHTML() {
+    var html = "";
+    buildTrendHints().forEach(function (h) {
+      html += '<div class="card-hint p-4"><p class="t-sm" style="line-height:28px;">' + esc(h.text) + "</p></div>";
+    });
+    buildCrossHints().forEach(function (h) {
+      html += '<div class="card-hint p-4"><p class="t-sm" style="line-height:28px;">' + esc(h.text) + "</p></div>";
+    });
+    return html;
+  }
+  function hasHintsOrStreaks() {
+    for (var i = 0; i < METRICS.length; i++) if (abnormalStreak(METRICS[i].key) >= 2) return true;
+    return buildTrendHints().length > 0 || buildCrossHints().length > 0;
+  }
+
+  /* ================= 个人基线（原版 personalBaseline / baselineNote） ================= */
+  function personalBaseline(type, beforeTs) {
+    var cutoff = Date.now() - 30 * 24 * 3600 * 1000;
+    var rows = recordsDesc()
+      .filter(function (r) { return r.type === type && r.ts >= cutoff; })
+      .filter(function (r) { return !beforeTs || r.ts < beforeTs; })
+      .slice(0, 30);
+    if (rows.length < 5) return null;
+    var vals = rows.map(function (r) { return r.value; });
+    var mean = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+    var sd = Math.sqrt(vals.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / vals.length);
+    return { mean: mean, sd: sd, count: vals.length };
+  }
+  function baselineNote(def, value, base) {
+    if (!base) return null;
+    function fmt(n) { return n.toFixed(def.decimals); }
+    if (base.sd > 0 && Math.abs(value - base.mean) > 2 * base.sd) {
+      return "跟您自己平时比：您近一个月" + def.name + "平均是 " + fmt(base.mean) + def.unit + "，这次" + (value > base.mean ? "明显偏高" : "明显偏低") + "于您平时的水平，多留意。";
+    }
+    return "跟您自己平时比：您近一个月" + def.name + "平均是 " + fmt(base.mean) + def.unit + "，这次和平时差不多。";
+  }
+
+  /* ================= 合理范围 / 识别校验（原版 PLAUSIBLE_RANGES / recognitionWarning） ================= */
+  var PLAUSIBLE_RANGES = {
+    systolic: [50, 300], diastolic: [25, 200], pulse: [25, 240], resting_hr: [25, 240],
+    glucose_fasting: [1, 40], glucose_post: [1, 40], hba1c: [2, 20],
+    tc: [0.5, 20], tg: [0.1, 30], ldl: [0.1, 15], hdl: [0.1, 8],
+    uric_acid: [50, 1500], weight: [15, 400], body_fat: [1, 80], waist: [30, 250],
+    spo2: [50, 100], temperature: [30, 45], sleep_hours: [0.5, 24], sleep_score: [1, 100],
+    steps: [1, 100000], exercise_min: [1, 1440], water_ml: [10, 10000],
+    vision_l: [0.1, 5.3], vision_r: [0.1, 5.3], mood: [1, 5], stress: [1, 5], period: [1, 1],
+    alt: [1, 3000], ast: [1, 3000], creatinine: [10, 3000], tsh: [0.01, 200]
+  };
+  function recognitionWarning(type, value, historyDesc) {
+    var range = PLAUSIBLE_RANGES[type];
+    if (range && (value < range[0] || value > range[1])) {
+      return "这个数有点不寻常，请再核对一眼，别是认错了。";
+    }
+    var past = historyDesc.filter(function (r) { return r.type === type; }).slice(0, 5);
+    if (past.length >= 3) {
+      var mean = past.reduce(function (a, r) { return a + r.value; }, 0) / past.length;
+      if (mean > 0) {
+        var farByRatio = Math.abs(value - mean) / mean > 0.5;
+        var farByTemp = type === "temperature" && Math.abs(value - mean) > 1.5;
+        if (farByRatio || farByTemp) return "这个数跟您平时的差得多，请再核对一眼。";
+      }
+    }
+    return null;
+  }
+  /* 正常参考带：由判读函数采样得出（原版 normalBand） */
+  function normalBand(type) {
+    var def = METRIC_MAP[type];
+    var range = PLAUSIBLE_RANGES[type];
+    if (!def || !range) return null;
+    var lo = range[0], hi = range[1];
+    var steps = 240;
+    var min = null, max = null;
+    function isNormal(v) { return def.grade(v, { sex: sexKey() }).level === "normal"; }
+    for (var i = 0; i <= steps; i++) {
+      var v = lo + ((hi - lo) * i) / steps;
+      if (isNormal(v)) { if (min === null) min = v; max = v; }
+    }
+    if (min === null || max === null || max <= min) return null;
+    var step = (hi - lo) / steps;
+    if (min > lo) {
+      var a = min - step, b = min;
+      for (var j = 0; j < 40; j++) { var m1 = (a + b) / 2; if (isNormal(m1)) b = m1; else a = m1; }
+      min = b;
+    }
+    if (max < hi) {
+      var a2 = max, b2 = max + step;
+      for (var k = 0; k < 40; k++) { var m2 = (a2 + b2) / 2; if (isNormal(m2)) a2 = m2; else b2 = m2; }
+      max = a2;
+    }
+    function r2(n) { return Math.round(n * 100) / 100; }
+    return [r2(min), r2(max)];
+  }
+
+  /* ================= 语音播报（预录真人声片段拼接；任一片段缺失整段停播，绝不回退系统语音） ================= */
+  var SPEECH_DIGITS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  function speechInt(n) {
+    if (n === 0) return "零";
+    var units = [[100000000, "亿"], [10000, "万"], [1000, "千"], [100, "百"], [10, "十"], [1, ""]];
+    var rest = n, out = "", zeroPending = false;
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i][0], name = units[i][1];
+      var d = Math.floor(rest / u);
+      if (d > 0) {
+        if (zeroPending && out) out += "零";
+        zeroPending = false;
+        out += u >= 10000 ? speechInt(d) + name : (SPEECH_DIGITS[d] || "") + name;
+        rest %= u;
+      } else if (out) zeroPending = true;
+    }
+    return out.replace(/^一十/, "十");
+  }
+  function speechNumber(raw) {
+    var parts = String(raw).split(".");
+    var head = speechInt(parseInt(parts[0] || "0", 10));
+    if (parts[1] === undefined) return head;
+    return head + "点" + parts[1].split("").map(function (ch) { return SPEECH_DIGITS[Number(ch)] || ""; }).join("");
+  }
+
+  /* 预录片段清单：key → 朗读文本。音频在 assets/voice/<key>.mp3，全部由原版同款自然女声
+     （普通话）预先录制；运行时只拼接这些录音，页面里没有任何系统语音入口。 */
+  var CLIP_TEXT = {
+    "n0": "零",
+    "n1": "一",
+    "n2": "二",
+    "n3": "三",
+    "n4": "四",
+    "n5": "五",
+    "n6": "六",
+    "n7": "七",
+    "n8": "八",
+    "n9": "九",
+    "nshi": "十",
+    "nbai": "百",
+    "nqian": "千",
+    "nwan": "万",
+    "nyi": "亿",
+    "ndian": "点",
+    "nfu": "负",
+    "cfen": "分",
+    "ctian": "天",
+    "cci": "次",
+    "cxiang": "项",
+    "cgao": "高",
+    "cdi": "低",
+    "cbian": "变成",
+    "cnin": "您",
+    "cde": "的",
+    "cshi": "是",
+    "g_night": "夜深了",
+    "g_morning": "早上好",
+    "g_noon": "中午好",
+    "g_afternoon": "下午好",
+    "g_evening": "晚上好",
+    "care1": "今天也要好好吃饭、好好睡觉，身体是慢慢养出来的。",
+    "care2": "量血压前先坐稳歇五分钟，数才准，心也别急。",
+    "care3": "水要慢慢喝、一口一口喝，一天喝够六七杯就很好。",
+    "care4": "饭后别马上躺下，慢慢走一走，消食又稳血糖。",
+    "care5": "腿脚方便的话，今天出去晒晒太阳，心情也跟着亮堂。",
+    "care6": "药按医嘱吃、觉睡够，比什么都强。",
+    "care7": "心里有事别闷着，跟家里人多说说话。",
+    "m_systolic": "收缩压",
+    "m_diastolic": "舒张压",
+    "m_pulse": "脉搏",
+    "m_glucose_fasting": "空腹血糖",
+    "m_glucose_post": "餐后二小时血糖",
+    "m_hba1c": "糖化血红蛋白",
+    "m_tc": "总胆固醇",
+    "m_tg": "甘油三酯",
+    "m_ldl": "低密度脂蛋白LDL",
+    "m_hdl": "高密度脂蛋白HDL",
+    "m_uric_acid": "尿酸",
+    "m_weight": "体重",
+    "m_body_fat": "体脂率",
+    "m_waist": "腰围",
+    "m_resting_hr": "静息心率",
+    "m_spo2": "血氧饱和度",
+    "m_temperature": "体温",
+    "m_sleep_hours": "睡眠时长",
+    "m_sleep_score": "睡眠质量评分",
+    "m_steps": "步数",
+    "m_exercise_min": "运动时长",
+    "m_water_ml": "饮水量",
+    "m_vision_l": "左眼视力",
+    "m_vision_r": "右眼视力",
+    "m_mood": "情绪打卡",
+    "m_stress": "压力打卡",
+    "m_period": "经期记录",
+    "m_alt": "谷丙转氨酶",
+    "m_ast": "谷草转氨酶",
+    "m_creatinine": "肌酐",
+    "m_tsh": "促甲状腺激素",
+    "u_mmhg": "毫米汞柱",
+    "u_cifen": "次每分钟",
+    "u_mmol": "毫摩尔每升",
+    "u_pct": "百分之",
+    "u_umol": "微摩尔每升",
+    "u_kg": "公斤",
+    "u_cm": "厘米",
+    "u_c": "摄氏度",
+    "u_hour": "小时",
+    "u_step": "步",
+    "u_min": "分钟",
+    "u_ml": "毫升",
+    "u_ul": "单位每升",
+    "u_miu": "毫国际单位每升",
+    "v_ok": "正常",
+    "v_danger": "危险",
+    "v_high": "偏高",
+    "v_low": "偏低",
+    "v_rec": "已记录",
+    "f01": "燕麦",
+    "f02": "糙米",
+    "f03": "白米饭",
+    "f04": "白面条，馒头",
+    "f05": "全麦面包",
+    "f06": "玉米",
+    "f07": "红薯",
+    "f08": "荞麦",
+    "f09": "鸡蛋",
+    "f10": "牛奶，低脂",
+    "f11": "无糖酸奶",
+    "f12": "豆腐",
+    "f13": "黄豆，豆浆，无糖",
+    "f14": "鸡胸肉",
+    "f15": "瘦牛肉",
+    "f16": "猪五花肉",
+    "f17": "动物内脏，肝，腰子",
+    "f18": "香肠，腊肉，火腿",
+    "f19": "浓肉汤，火锅汤底",
+    "f20": "三文鱼",
+    "f21": "鲈鱼，鳕鱼",
+    "f22": "沙丁鱼，凤尾鱼",
+    "f23": "虾",
+    "f24": "贝类，蛤蜊，扇贝",
+    "f25": "海带，紫菜",
+    "f26": "西兰花",
+    "f27": "菠菜",
+    "f28": "冬瓜",
+    "f29": "黄瓜",
+    "f30": "番茄",
+    "f31": "芹菜",
+    "f32": "苦瓜",
+    "f33": "洋葱",
+    "f34": "干香菇",
+    "f35": "木耳",
+    "f36": "苹果",
+    "f37": "蓝莓",
+    "f38": "樱桃",
+    "f39": "香蕉",
+    "f40": "西瓜",
+    "f41": "榴莲",
+    "f42": "核桃",
+    "f43": "橄榄油",
+    "f44": "猪油，黄油",
+    "f45": "咸菜，泡菜",
+    "f46": "酱油，蚝油",
+    "f47": "辣椒酱，豆瓣酱",
+    "f48": "含糖饮料，可乐，果汁",
+    "f49": "啤酒",
+    "f50": "白酒，烈酒",
+    "f51": "白开水",
+    "f52": "淡绿茶",
+    "f53": "蛋糕，奶茶等甜点",
+    "f54": "薯片，油炸零食",
+    "a_ex0": "以快走为主，每天三十分钟左右",
+    "a_sl0": "固定时间睡，固定时间起",
+    "a_rc1": "每年一次全面体检别落下",
+    "a_rc2": "血压，在家连测七天，记下来给医生看",
+    "a_rc3": "血糖，糖化血红蛋白每三个月查一次",
+    "a_rc4": "血脂，三到六个月复查一次",
+    "a_rc5": "尿酸，一到三个月复查一次",
+    "a_rc6": "甲状腺，TSH异常时四到六周复查甲功",
+    "a_rc7": "肾功能，按医生定的节奏复查，别拖",
+    "a_rc8": "肝功能，一到三个月复查一次",
+    "a_rc9": "体重腰围，看趋势，不看单日",
+    "a_rc10": "有指标到了危险，这几天就去医院",
+    "a_ex1": "安全第一，热身、结伴、防跌倒",
+    "a_ex2": "血压偏高时，别憋气用力，别清晨猛练",
+    "a_ex3": "饭后散步三十分钟，压血糖最管用",
+    "a_ex4": "痛风发作时，那只脚要休息",
+    "a_ex5": "体重偏大，先选不伤膝盖的运动",
+    "a_ex6": "肾脏不好，以不累为准",
+    "a_ex7": "血脂、脂肪肝，有氧运动最对路",
+    "a_ex8": "练练平衡，防跌倒",
+    "a_sl1": "午睡别超过三十分钟，别晚于下午三点",
+    "a_sl2": "睡前一小时，少看手机，灯光调暗",
+    "a_sl3": "起夜先坐一分钟，床边留盏小灯",
+    "a_sl4": "打呼噜严重、睡着憋醒，要去查一查",
+    "a_sl5": "最近睡眠记录不太好，先从作息改起",
+    "a_hb1": "喝水按医生说的量，别多也别渴着",
+    "a_hb2": "每天喝水两千毫升以上，分次喝",
+    "a_hb3": "全天分次饮水约一千五百到两千毫升",
+    "a_hb4": "每坐一小时，起身活动三到五分钟",
+    "a_hb5": "天冷护好血压，慢起身、穿暖和",
+    "a_hb6": "心情，每天留一点高兴事",
+    "a_hb7": "烟尽量戒，酒能不喝就不喝",
+    "a_hb8": "糖尿病，每天看一眼脚",
+    "a_hb9": "认真刷牙，牙好才能吃好",
+    "a_rc11": "出现这些情况，别观察，立即就医",
+    "a_dn1": "二十三点前入睡，保证七到九小时睡眠",
+    "a_dn2": "每天至少三十分钟快走，约六千步以上",
+    "a_dn3": "异常指标二到四周内复查一次",
+    "a_dn4": "用药只按医嘱，本工具只做提醒",
+    "a_dn5": "用眼二零二零二零",
+    "a_dn6": "每日固定时间测血压并记录",
+    "a_dn7": "起身动作放慢",
+    "a_dn8": "主食定量、粗细搭配，先吃菜再吃饭",
+    "a_dn9": "按计划测血糖并记录",
+    "a_dn10": "少油少糖，烹调多蒸煮炖、少煎炸",
+    "a_dn11": "戒酒、多喝水、不喝含糖饮料",
+    "a_dn12": "急性发作期，休息、抬高患肢、别热敷",
+    "a_dn13": "慎用止痛药与不明保健品，及时复查肾功能",
+    "a_dn14": "按医嘱定期复查甲功",
+    "s_ov_norem": "今天没有到期的提醒。",
+    "s_ov_latest": "最新指标",
+    "s_ov_norec": "还没有指标记录。",
+    "s_rec1": "记录测量。",
+    "s_rec2": "不用全填，只填您知道的、最近测过的指标就行，其他的空着没关系。",
+    "s_rec3": "可以点拍报告自动填，拍体检报告或化验单自动填好。也可以点说话报数自动填，直接说数值。",
+    "s_adv_title": "健康建议。",
+    "s_adv_more": "饮食方面，适合多吃的",
+    "s_adv_balanced": "按均衡饮食即可。",
+    "s_adv_avoid": "要少吃的",
+    "s_adv_ex": "运动",
+    "s_adv_sl": "睡眠",
+    "s_adv_rc": "复查",
+    "s_rem_title": "提醒。",
+    "s_rem_tail": "可以拍药盒自动建吃药提醒，也可以点新建提醒自己加。",
+    "s_rep_week": "本周",
+    "s_rep_month": "本月",
+    "s_rep_report": "健康报告。",
+    "s_rep_days": "这段时间一共记了",
+    "s_rep_recent": "最近一次",
+    "s_rep_warn": "需要留意的",
+    "s_rep_abn_mid": "出现过",
+    "s_rep_abn_post": "不在正常范围",
+    "s_rep_clean": "这段时间没有出现不在正常范围的记录，继续保持。",
+    "s_tr1_pre": "最近一次是",
+    "s_tr1_a": "到了",
+    "s_tr1_b": "这一档，再往前一步就是危险线了。先别慌，第一，测的时候坐稳歇够五分钟；第二，过几天同一时间再测一次对照；第三，要是连着两次都这样，就把记录带去给医生看看。",
+    "s_tr2_pre": "最近三次一次比一次",
+    "s_tr2_post": "是个苗头，多留意，下次测的时候对照看看。",
+    "s_tr3": "最近几次上上下下的幅度比之前明显大了。测的时候尽量固定时间、固定状态，比如晨起、饭前，数会更准、更好比。",
+    "s_cx1_pre": "把两件事放一起看，您的",
+    "s_cx1_post": "最近都不在正常范围。先别慌，这两个一起偏，多半和吃、动、睡这些日常有关。咱们一步一步来，第一，这两周吃饭清淡些、主食少盛一点；第二，每天饭后慢慢走一走；第三，找个时间把这段时间的记录带给医生，让医生把血压和血糖一起评估。",
+    "s_cx2_pre": "体重和血压放一起看，您的体重指数",
+    "s_cx2_bmi": "B M I",
+    "s_cx2_post": "偏重了",
+    "s_cx2_tail": "最近也偏高。体重往下走一点，血压常常跟着降，不用给自己太大压力，先从每天多走一千步、晚餐少吃两口开始，慢慢来。",
+    "s_cx3_pre": "血压和尿酸一起看",
+    "s_cx3_post": "最近都偏高。这两个凑在一起，酒和咸口是共同的推手，第一，酒先停一停、菜做淡些；第二，每天分次喝够水；第三，下次复查时把两项一起查了，给医生一起看。",
+    "s_cx4_pre": "血脂里有",
+    "s_cx4_mid": "一起偏了",
+    "s_cx4_post": "这类问题急不得，靠的是把油、糖、酒慢慢减下来，再多走动；过两三个月复查一次，看趋势往哪边走，比盯着一次数字强。"
+  };
+  var CHAR_CLIP = { "零": "n0", "一": "n1", "二": "n2", "三": "n3", "四": "n4", "五": "n5", "六": "n6", "七": "n7", "八": "n8", "九": "n9", "十": "nshi", "百": "nbai", "千": "nqian", "万": "nwan", "亿": "nyi", "点": "ndian", "负": "nfu" };
+  var UNIT_CLIP = { "mmHg": "u_mmhg", "次/分": "u_cifen", "mmol/L": "u_mmol", "µmol/L": "u_umol", "μmol/L": "u_umol", "mIU/L": "u_miu", "U/L": "u_ul", "kg": "u_kg", "cm": "u_cm", "ml": "u_ml", "℃": "u_c", "小时": "u_hour", "步": "u_step", "分钟": "u_min", "分": "cfen", "分（1–5）": "cfen" };
+  var FOOD_CLIP = {};
+  FOODS.forEach(function (f, i) { FOOD_CLIP[f.name] = "f" + (i + 1 < 10 ? "0" : "") + (i + 1); });
+  var ADVICE_TITLE_CLIP = {
+    "以快走为主：每天 30 分钟左右": "a_ex0",
+    "安全第一：热身、结伴、防跌倒": "a_ex1",
+    "血压偏高时：别憋气用力，别清晨猛练": "a_ex2",
+    "饭后散步 30 分钟，压血糖最管用": "a_ex3",
+    "痛风发作时：那只脚要休息": "a_ex4",
+    "体重偏大：先选不伤膝盖的运动": "a_ex5",
+    "肾脏不好：以不累为准": "a_ex6",
+    "血脂、脂肪肝：有氧运动最对路": "a_ex7",
+    "练练平衡，防跌倒": "a_ex8",
+    "固定时间睡、固定时间起": "a_sl0",
+    "午睡别超过 30 分钟，别晚于下午 3 点": "a_sl1",
+    "睡前 1 小时：少看手机，灯光调暗": "a_sl2",
+    "起夜先坐一分钟，床边留盏小灯": "a_sl3",
+    "打呼噜严重、睡着憋醒，要去查一查": "a_sl4",
+    "最近睡眠记录不太好，先从作息改起": "a_sl5",
+    "喝水按医生说的量，别多也别渴着": "a_hb1",
+    "每天喝水 2000ml 以上，分次喝": "a_hb2",
+    "全天分次饮水约 1500–2000ml": "a_hb3",
+    "每坐 1 小时，起身活动 3–5 分钟": "a_hb4",
+    "每坐 1 小时起身活动 3–5 分钟": "a_hb4",
+    "天冷护好血压：慢起身、穿暖和": "a_hb5",
+    "心情：每天留一点高兴事": "a_hb6",
+    "烟尽量戒，酒能不喝就不喝": "a_hb7",
+    "糖尿病：每天看一眼脚": "a_hb8",
+    "认真刷牙，牙好才能吃好": "a_hb9",
+    "每年一次全面体检别落下": "a_rc1",
+    "血压：在家连测 7 天，记下来给医生看": "a_rc2",
+    "血糖：糖化血红蛋白每 3 个月查一次": "a_rc3",
+    "血脂：3–6 个月复查一次": "a_rc4",
+    "尿酸：1–3 个月复查一次": "a_rc5",
+    "甲状腺：TSH 异常时 4–6 周复查甲功": "a_rc6",
+    "肾功能：按医生定的节奏复查，别拖": "a_rc7",
+    "肝功能：1–3 个月复查一次": "a_rc8",
+    "体重腰围：看趋势，不看单日": "a_rc9",
+    "有指标到了「危险」：这几天就去医院": "a_rc10",
+    "出现这些情况：别观察，立即就医": "a_rc11",
+    "23 点前入睡，保证 7–9 小时睡眠": "a_dn1",
+    "每天至少 30 分钟快走（约 6000 步以上）": "a_dn2",
+    "异常指标 2–4 周内复查一次": "a_dn3",
+    "用药只按医嘱，本工具只做提醒": "a_dn4",
+    "用眼 20-20-20": "a_dn5",
+    "每日固定时间测血压并记录": "a_dn6",
+    "起身动作放慢": "a_dn7",
+    "主食定量、粗细搭配，先吃菜再吃饭": "a_dn8",
+    "按计划测血糖并记录": "a_dn9",
+    "少油少糖，烹调多蒸煮炖、少煎炸": "a_dn10",
+    "戒酒、多喝水、不喝含糖饮料": "a_dn11",
+    "急性发作期：休息、抬高患肢、别热敷": "a_dn12",
+    "慎用止痛药与不明保健品，及时复查肾功能": "a_dn13",
+    "按医嘱定期复查甲功": "a_dn14"
+  };
+  var GAP_SENT = 300, GAP_ITEM = 110;
+
+  /* 片段序列拼装：序列元素是片段 key（字符串）或停顿毫秒数（数字）；任一环节拼不出返回 null */
+  function catSeq() {
+    var out = [];
+    for (var i = 0; i < arguments.length; i++) {
+      var a = arguments[i];
+      if (a === null || a === undefined) return null;
+      if (typeof a === "string" || typeof a === "number") out.push(a);
+      else for (var j = 0; j < a.length; j++) out.push(a[j]);
+    }
+    return out;
+  }
+  function numSeq(raw) {
+    var s = speechNumber(raw), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var k = CHAR_CLIP[s[i]];
+      if (!k) return null;
+      out.push(k);
+    }
+    return out;
+  }
+  function valueSeq(def, value) {
+    var n = numSeq(value);
+    if (!n) return null;
+    if (def.unit === "%") return catSeq(["u_pct"], n);
+    if (!def.unit) return n;
+    var u = UNIT_CLIP[def.unit];
+    if (!u) return null;
+    return catSeq(n, [u]);
+  }
+  function verdictSeq(grade) {
+    if (grade.level === "normal") return ["v_ok"];
+    if (grade.level === "danger") return ["v_danger"];
+    if (grade.level === "warn") return [grade.label.indexOf("偏低") >= 0 ? "v_low" : "v_high"];
+    return ["v_rec"];
+  }
+  function phraseSeq(key, r) {
+    var def = METRIC_MAP[key];
+    if (!def) return null;
+    return catSeq(["m_" + key], valueSeq(def, r.value));
+  }
+  function hintsSpeechSeq() {
+    var hints = buildTrendHints().concat(buildCrossHints());
+    var seq = [], first = true;
+    for (var i = 0; i < hints.length; i++) {
+      if (!hints[i].seq) return null;
+      if (!first) seq.push(GAP_SENT);
+      first = false;
+      seq = catSeq(seq, hints[i].seq);
+      if (seq === null) return null;
+    }
+    return seq;
+  }
+
+  /* WebAudio 播放引擎：先把整段所需片段全部加载解码成功，才开始播放；缺任一片段整段不播 */
+  var audioCtx = null, clipBuffers = {}, clipPromises = {}, clipFailed = {};
+  var speechRun = 0, speechSources = [], speechBtnEl = null, speechLabel = "", speechNoteTimer = null;
+  function loadClip(key) {
+    if (clipBuffers[key]) return Promise.resolve(clipBuffers[key]);
+    if (clipFailed[key]) return Promise.reject(new Error("clip unavailable"));
+    if (clipPromises[key]) return clipPromises[key];
+    clipPromises[key] = fetch("assets/voice/" + key + ".mp3").then(function (r) {
+      if (!r.ok) throw new Error("clip http " + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return new Promise(function (resolve, reject) {
+        var p = audioCtx.decodeAudioData(buf, resolve, reject);
+        if (p && typeof p.then === "function") p.then(resolve, reject);
+      });
+    }).then(function (decoded) {
+      clipBuffers[key] = decoded;
+      return decoded;
+    }).catch(function (e) {
+      clipFailed[key] = true;
+      throw e;
+    });
+    return clipPromises[key];
+  }
+  function resetSpeechButton() {
+    if (!speechBtnEl) return;
+    speechBtnEl.setAttribute("aria-pressed", "false");
+    var lbl = speechBtnEl.querySelector("[data-speech-label]");
+    if (lbl) lbl.textContent = speechLabel;
+    speechBtnEl = null;
+  }
+  function stopSpeech() {
+    speechRun += 1;
+    speechSources.forEach(function (s) { try { s.stop(); } catch (e) {} });
+    speechSources = [];
+    resetSpeechButton();
+  }
+  function showSpeechUnavailable(btn) {
+    stopSpeech();
+    if (!btn) return;
+    var lbl = btn.querySelector("[data-speech-label]");
+    if (!lbl) return;
+    lbl.textContent = "语音暂不可用";
+    if (speechNoteTimer) clearTimeout(speechNoteTimer);
+    var run = speechRun;
+    speechNoteTimer = setTimeout(function () {
+      if (speechRun === run && speechBtnEl !== btn) lbl.textContent = speechLabel;
+    }, 2600);
+  }
+  function playSequence(seq, btn) {
+    stopSpeech();
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { showSpeechUnavailable(btn); return; }
+    if (!audioCtx) { try { audioCtx = new AC(); } catch (e) { audioCtx = null; } }
+    if (!audioCtx) { showSpeechUnavailable(btn); return; }
+    if (audioCtx.state === "suspended") { try { audioCtx.resume(); } catch (e) {} }
+    var run = speechRun;
+    speechBtnEl = btn;
+    btn.setAttribute("aria-pressed", "true");
+    var lbl = btn.querySelector("[data-speech-label]");
+    if (lbl) lbl.textContent = "停止播报";
+    var keys = [];
+    seq.forEach(function (item) { if (typeof item === "string" && keys.indexOf(item) < 0) keys.push(item); });
+    Promise.all(keys.map(loadClip)).then(function () {
+      if (speechRun !== run) return;
+      var t = audioCtx.currentTime + 0.06;
+      var last = null;
+      seq.forEach(function (item) {
+        if (typeof item === "number") { t += item / 1000; return; }
+        var buf = clipBuffers[item];
+        if (!buf) throw new Error("clip missing");
+        var src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(audioCtx.destination);
+        src.start(t);
+        t += buf.duration + 0.045;
+        speechSources.push(src);
+        last = src;
+      });
+      if (last) last.onended = function () { if (speechRun === run) stopSpeech(); };
+      else stopSpeech();
+    }).catch(function () {
+      if (speechRun === run) showSpeechUnavailable(btn);
+    });
+  }
+  var SPEAKER_SVG = '<svg aria-hidden="true" viewBox="0 0 24 24" style="height:1.25rem;width:1.25rem;" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6l-5 4H4Z" /><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10" /></svg>';
+  function speechButtonHTML(id, label) {
+    return '<button type="button" class="speech-btn" id="' + id + '" aria-pressed="false">' + SPEAKER_SVG + '<span data-speech-label>' + esc(label) + "</span></button>";
+  }
+  function wireSpeechButton(id, label, getSeq) {
+    var btn = $(id);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (speechBtnEl === btn) { stopSpeech(); return; }
+      speechLabel = label;
+      var seq = getSeq();
+      if (!seq) { showSpeechUnavailable(btn); return; }
+      if (!seq.length) return;
+      playSequence(seq, btn);
+    });
+  }
+
+  /* ================= 通用区块标题（原版 SectionTitle） ================= */
+  function sectionTitleHTML(text, extraHTML, noTopMargin) {
+    return '<div class="flex items-end justify-between" style="margin-top:' + (noTopMargin ? "0" : "2.5rem") + '; margin-bottom:.875rem;"><h2 class="t-xl font-black tracking-tight">' + text + "</h2>" + (extraHTML || "") + "</div>";
+  }
+
+  /* ================= 档案表单（原版 ProfileForm；setup 与「我的」共用） ================= */
+  function profileFormHTML(prefix, p) {
+    var tags = p.tags || [];
+    var chips = CONDITIONS_OPTIONS.map(function (c) {
+      var active = tags.indexOf(c.label) >= 0;
+      return '<button type="button" class="chip t-sm" data-cond="' + esc(c.label) + '" aria-pressed="' + (active ? "true" : "false") + '" style="padding:.5rem 1rem;">' + esc(c.label) + "</button>";
+    }).join("");
+    var sexBtn = function (v, label) {
+      var active = p.sex === v;
+      return '<button type="button" data-sex="' + v + '" aria-pressed="' + (active ? "true" : "false") + '" style="flex:1; padding:.375rem .75rem;">' + label + "</button>";
+    };
+    return '<form id="' + prefix + '-form" style="margin-top:1.5rem;" novalidate>' +
+      '<div style="display:flex; flex-direction:column; gap:1.25rem;">' +
+      "<div>" +
+      '<label for="' + prefix + '-name" class="t-sm font-medium">昵称</label>' +
+      '<input id="' + prefix + '-name" class="field w-full t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + esc(p.name || "") + '" placeholder="例如：小张" />' +
+      "</div>" +
+      '<div class="grid grid-cols-3 gap-3">' +
+      "<div>" +
+      '<label for="' + prefix + '-age" class="t-sm font-medium">年龄</label>' +
+      '<input id="' + prefix + '-age" type="number" inputmode="numeric" class="field w-full tnum t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + (p.age ? p.age : "") + '" placeholder="岁" />' +
+      "</div>" +
+      "<div>" +
+      '<span class="t-sm font-medium" id="' + prefix + '-sex-label">性别</span>' +
+      '<div class="seg w-full" role="group" aria-labelledby="' + prefix + '-sex-label" style="margin-top:.25rem; display:flex;">' + sexBtn("男", "男") + sexBtn("女", "女") + "</div>" +
+      "</div>" +
+      "<div>" +
+      '<label for="' + prefix + '-height" class="t-sm font-medium">身高 cm</label>' +
+      '<input id="' + prefix + '-height" type="number" inputmode="decimal" class="field w-full tnum t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + (p.height ? p.height : "") + '" placeholder="例如 172" />' +
+      "</div>" +
+      "</div>" +
+      '<div class="grid grid-cols-2 gap-3">' +
+      "<div>" +
+      '<label for="' + prefix + '-city" class="t-sm font-medium">所在城市（看天气用）</label>' +
+      '<input id="' + prefix + '-city" class="field w-full t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + esc(p.city || "") + '" placeholder="例如：迪拜 / 北京" />' +
+      "</div>" +
+      "<div>" +
+      '<label for="' + prefix + '-allergies" class="t-sm font-medium">过敏史（没有就空着）</label>' +
+      '<input id="' + prefix + '-allergies" class="field w-full t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + esc(p.allergies || "") + '" placeholder="例如：青霉素过敏" />' +
+      "</div>" +
+      "</div>" +
+      "<fieldset>" +
+      '<legend class="t-sm font-medium">病史标签（可多选，决定给您的各项建议）</legend>' +
+      '<div style="margin-top:.5rem; display:flex; flex-wrap:wrap; gap:.5rem;" id="' + prefix + '-conds">' + chips + "</div>" +
+      "</fieldset>" +
+      '<p role="status" class="t-sm text-dim" id="' + prefix + '-notice" style="display:none;"></p>' +
+      '<button type="submit" class="btn-primary w-full">保存档案</button>' +
+      "</div></form>";
+  }
+  function wireProfileForm(prefix, onSaved) {
+    var form = $(prefix + "-form");
+    if (!form) return;
+    var sexState = profile().sex || "";
+    form.querySelectorAll("[data-sex]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var v = btn.getAttribute("data-sex");
+        sexState = sexState === v ? "" : v;
+        form.querySelectorAll("[data-sex]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-sex") === sexState ? "true" : "false");
+        });
+      });
+    });
+    var condBox = $(prefix + "-conds");
+    condBox.querySelectorAll("[data-cond]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-cond");
+        if (key === "以上都没有") {
+          var nowOn = btn.getAttribute("aria-pressed") !== "true";
+          condBox.querySelectorAll("[data-cond]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", nowOn ? "true" : "false");
+        } else {
+          var noneBtn = condBox.querySelector('[data-cond="以上都没有"]');
+          if (noneBtn) noneBtn.setAttribute("aria-pressed", "false");
+          btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        }
+      });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var notice = $(prefix + "-notice");
+      function showNotice(msg) { notice.textContent = msg; notice.style.display = ""; }
+      var ageRaw = $(prefix + "-age").value.trim();
+      var heightRaw = $(prefix + "-height").value.trim();
+      if (ageRaw && (isNaN(Number(ageRaw)) || Number(ageRaw) < 1 || Number(ageRaw) > 120)) {
+        showNotice("年龄请填 1 到 120 之间的数字。");
+        return;
+      }
+      if (heightRaw && (isNaN(Number(heightRaw)) || Number(heightRaw) < 80 || Number(heightRaw) > 250)) {
+        showNotice("身高请填 80 到 250 厘米之间的数字，是不是多打了一位？");
+        return;
+      }
+      var tags = [];
+      condBox.querySelectorAll('[data-cond][aria-pressed="true"]').forEach(function (b) {
+        var t = b.getAttribute("data-cond");
+        if (t !== "以上都没有") tags.push(t);
+      });
+      /* 原版 9 标签之外的历史标签（如更早版本的「心脏不太好」）原样保留，不丢 */
+      (profile().tags || []).forEach(function (t) {
+        var known = CONDITIONS_OPTIONS.some(function (c) { return c.label === t; });
+        if (!known && tags.indexOf(t) < 0) tags.push(t);
+      });
+      state.profile = {
+        name: $(prefix + "-name").value.trim(),
+        age: ageRaw ? Number(ageRaw) : null,
+        sex: sexState || null,
+        height: heightRaw ? Number(heightRaw) : null,
+        city: $(prefix + "-city").value.trim(),
+        allergies: $(prefix + "-allergies").value.trim(),
+        tags: tags
+      };
+      save();
+      showNotice("档案已保存。");
+      if (onSaved) onSaved();
+    });
+  }
+
+  /* ================= Web3 账号卡（原版 AccountSection 外观；绑定为完整版功能） ================= */
+  var acctMode = { setup: "register", about: "register" };
+  function accountSectionHTML(prefix, showMigrate) {
+    var mode = acctMode[prefix];
+    var segBtn = function (m, label) {
+      return '<button type="button" data-acct-mode="' + m + '" aria-pressed="' + (mode === m ? "true" : "false") + '" style="flex:1; padding:.5rem .75rem;">' + label + "</button>";
+    };
+    return '<section aria-label="绑定 Web3 地址账号" class="card-flat border-2 border-text shadow-card" style="margin-top:1.5rem; padding:1.25rem; border-radius:var(--radius);">' +
+      '<h2 class="t-lg font-bold">绑定 Web3 地址，数据换设备也能找回</h2>' +
+      '<p class="t-sm" style="margin-top:.5rem; line-height:26px;">用你的 Web3 钱包地址＋一个密码，就能开一个账号：档案、记录和提醒都按账号保存在服务端。以后换手机、换浏览器，用同一个地址＋密码登录，数据全都回来。</p>' +
+      '<p class="t-sm text-dim" style="margin-top:.5rem; line-height:26px;">地址只用来认人，不用连钱包、不用签名，更不碰你链上的任何资产。密码只保存在服务端的安全哈希里，谁都看不到明文。不绑定也能用，但数据只存在这台设备上，清掉浏览器数据就找不回来了。</p>' +
+      '<div class="seg w-full" role="group" aria-label="登录或注册" style="margin-top:1rem; display:flex;" id="' + prefix + '-acct-seg">' +
+      segBtn("register", "注册新账号") + segBtn("login", "登录已有账号") + "</div>" +
+      '<form id="' + prefix + '-acct-form" style="margin-top:1rem;" novalidate><div style="display:flex; flex-direction:column; gap:1rem;">' +
+      "<div>" +
+      '<label for="' + prefix + '-acct-address" class="t-sm font-medium">Web3 钱包地址</label>' +
+      '<input id="' + prefix + '-acct-address" autocomplete="off" autocapitalize="none" spellcheck="false" class="field w-full tnum" style="margin-top:.25rem; padding:.75rem .75rem;" placeholder="0x 开头的 42 个字符" />' +
+      "</div>" +
+      "<div>" +
+      '<label for="' + prefix + '-acct-password" class="t-sm font-medium" id="' + prefix + '-acct-pw-label">' + (mode === "register" ? "设置密码（至少 8 位）" : "密码") + "</label>" +
+      '<input id="' + prefix + '-acct-password" type="password" autocomplete="' + (mode === "register" ? "new-password" : "current-password") + '" class="field w-full" style="margin-top:.25rem; padding:.75rem .75rem;" placeholder="' + (mode === "register" ? "请设置一个好记又不容易被猜到的密码" : "输入注册时设置的密码") + '" />' +
+      "</div>" +
+      '<p class="t-sm text-dim" style="line-height:26px;" id="' + prefix + '-acct-hint">' +
+      (mode === "register"
+        ? "请把密码记牢：本工具没有短信/邮箱验证，密码忘了就没法找回账号里的数据了。注册会顺带把这台设备上已有的记录一起并入账号。"
+        : "登录后显示的是账号里的数据。这台设备上访客模式的数据不会自动合并，登录后可在「我的」页点「把本机数据迁移到账号」。") +
+      "</p>" +
+      '<p role="alert" class="t-sm text-danger" id="' + prefix + '-acct-error" style="display:none;"></p>' +
+      '<p role="status" class="t-sm text-accent-deep" style="line-height:26px; display:none;" id="' + prefix + '-acct-notice"></p>' +
+      '<button type="submit" class="btn-primary w-full">' + (mode === "register" ? "注册并绑定" : "登录") + "</button>" +
+      "</div></form></section>";
+  }
+  function wireAccountSection(prefix, rerender) {
+    var seg = $(prefix + "-acct-seg");
+    if (!seg) return;
+    seg.querySelectorAll("[data-acct-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        acctMode[prefix] = btn.getAttribute("data-acct-mode");
+        rerender();
+      });
+    });
+    var form = $(prefix + "-acct-form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = $(prefix + "-acct-error");
+      var notice = $(prefix + "-acct-notice");
+      err.style.display = "none";
+      notice.style.display = "none";
+      var addr = $(prefix + "-acct-address").value.trim();
+      var pw = $(prefix + "-acct-password").value;
+      if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) {
+        err.textContent = "请填写正确的 Web3 钱包地址：0x 开头、共 42 个字符。";
+        err.style.display = "";
+        return;
+      }
+      if (pw.length < 8) {
+        err.textContent = "密码至少需要 8 位。";
+        err.style.display = "";
+        return;
+      }
+      notice.textContent = "绑定 Web3 地址、用账号找回数据，是完整版提供的功能。这个独立版不用注册、不用登录，数据只存在这台手机里，记录、判读、建议、提醒、报告都照常能用。";
+      notice.style.display = "";
+    });
+  }
+
+  /* ================= 首页（原版 Overview） ================= */
+  var summaryPeriod = 7;
+  function renderOverview(root) {
+    var p = profile();
+    var all = recordsDesc();
+    var latest = latestMap();
+    var concerns = deriveConcerns();
+    var now = new Date();
+    var graded = [];
+    METRICS.forEach(function (m) {
+      var r = latest[m.key];
+      if (r) graded.push({ def: m, reading: r, grade: gradeOf(r) });
+    });
+    var dangerCount = graded.filter(function (g) { return g.grade.level === "danger"; }).length;
+    var warnCount = graded.filter(function (g) { return g.grade.level === "warn"; }).length;
+    var notes = buildDailyNotes(conditionKeys(), abnormalForNotes());
+    var dueToday = state.reminders.filter(reminderDueToday)
+      .slice().sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+    var nowHHMM = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    var verdictFoods = FOODS.map(function (f) { return judgeFood(f, concerns); }).filter(function (v) { return v.tier === "more"; }).slice(0, 4);
+    var lastReadingAt = all.length ? all[0].ts : null;
+    var daysSinceLast = lastReadingAt ? Math.floor((now.getTime() - lastReadingAt) / 86400000) : null;
+    var missedDays = daysSinceLast !== null && daysSinceLast >= 2;
+
+    var html = "";
+    /* 1) 关怀问候（天气拿不到时原版静默不显示，独立版同此） */
+    html += '<section aria-label="今日关怀" class="card-hero p-6">';
+    html += '<p class="t-2xl font-black tracking-tight">' + esc(greetingWord(now)) + (p.name ? "，" + esc(p.name) : "") + "！</p>";
+    html += '<p style="margin-top:.5rem; line-height:32px;">' + esc(careLineForToday(now)) + "</p>";
+    html += '<p class="t-sm text-dim" style="margin-top:.875rem; line-height:26px;"><span class="font-bold text-text">时令小贴士：</span>' + esc(seasonTip(now)) + "</p>";
+    if (missedDays) {
+      html += '<p style="margin-top:.875rem; border-top:1px solid var(--hairline); padding-top:.875rem; line-height:28px;">有 ' + daysSinceLast + " 天没见您记录了，我们有点惦记您。今天方便的话，量一次血压、记上一笔，咱们心里都有数。</p>";
+    }
+    if (notes.length > 0) {
+      html += '<p class="t-sm text-dim" style="margin-top:.875rem; border-top:1px solid var(--hairline); padding-top:.875rem; line-height:26px;"><span class="font-bold text-text">今天请您留意：</span>' + esc(notes[0].title) + (notes[1] ? "；" + esc(notes[1].title) : "") + "。详细安排在「建议」里，慢慢看。</p>";
+    }
+    html += "</section>";
+    html += speechButtonHTML("ov-speech", "听一听今日要点");
+
+    /* 2) 今日要做的事 */
+    html += '<section aria-label="今日要做的事" style="margin-top:2rem;">';
+    var verdictText = all.length === 0
+      ? "还没有记录，从第一次测量开始。"
+      : dangerCount > 0
+        ? "有 " + dangerCount + " 项指标到了「危险」，先别慌，咱们一项一项处理。"
+        : warnCount > 0
+          ? "整体还平稳，" + warnCount + " 项有点偏，留意一下就好。"
+          : "各项指标都在正常范围，继续保持，您做得很好。";
+    html += '<p class="t-3xl font-black tracking-tight" style="line-height:1.35;">' + esc(verdictText) + "</p>";
+    html += '<p class="t-xs text-dim" style="margin-top:.5rem; line-height:19px;">' + esc(DISCLAIMER_SHORT) + "</p>";
+    if (dueToday.length > 0) {
+      html += '<ul class="card divide-y" style="margin-top:1rem; padding:0 1rem;">';
+      dueToday.forEach(function (r) {
+        html += '<li class="flex items-baseline gap-3" style="padding:.75rem 0;">' +
+          '<span class="t-lg font-bold tnum">' + esc(r.time) + "</span>" +
+          '<span class="flex-1">' + esc(r.title) +
+          (r.note ? '<span class="block t-sm text-dim">' + esc(r.note) + "</span>" : "") +
+          '<span class="block t-sm text-accent-deep">' + esc(careLineForReminder(r.kind)) + "</span></span>" +
+          (r.time <= nowHHMM
+            ? '<span class="t-sm font-bold text-warn">到时间啦</span>'
+            : '<span class="t-sm text-dim">还没到</span>') +
+          "</li>";
+      });
+      html += "</ul>";
+    } else {
+      html += '<p class="t-sm text-dim" style="margin-top:.75rem; line-height:26px;">今天没有到期的提醒。去「提醒」里设置吃药、测血压/血糖、复查这些提醒，时间都由您定。</p>';
+    }
+    html += '<button type="button" id="ov-go-record" class="btn-primary w-full t-lg" style="margin-top:1rem;">+ 记录一次测量</button>';
+    html += "</section>";
+
+    /* 3) 最新指标数值墙 */
+    html += sectionTitleHTML("最新指标");
+    if (graded.length === 0) {
+      html += '<p class="empty p-5 t-sm text-dim" style="line-height:26px;">还没有任何指标记录。点上方按钮，录入第一次血压、血糖或体重，趋势和健康建议就会从这里长出来。</p>';
+    } else {
+      html += '<div class="grid grid-cols-2 sm-grid-cols-3 gap-px overflow-hidden rounded border bg-hairline shadow-card">';
+      graded.forEach(function (g) {
+        var bg = g.grade.level === "danger"
+          ? "background:color-mix(in srgb, var(--danger) 6%, var(--surface));"
+          : g.grade.level === "warn"
+            ? "background:color-mix(in srgb, var(--warn) 7%, var(--surface));"
+            : "background:var(--surface);";
+        html += '<div class="p-4" style="' + bg + '">' +
+          '<div class="flex items-center gap-15 t-sm text-dim"><span aria-hidden="true" style="display:inline-block; height:.625rem; width:.625rem; border-radius:999px; background:' + levelColor(g.grade.level) + ';"></span>' + esc(g.def.name) + "</div>" +
+          '<p class="num-in t-3xl font-black tnum" style="margin-top:.375rem;">' + g.reading.value + '<span class="unit">' + esc(g.def.unit) + "</span></p>" +
+          '<p style="margin-top:.375rem;">' + statusBadgeHTML(g.grade, "t-sm") + "</p>" +
+          '<p class="t-xs text-dim" style="margin-top:.25rem;">' + esc(fmtTime(g.reading.ts)) + "</p>" +
+          "</div>";
+      });
+      html += "</div>";
+      html += '<details style="margin-top:.75rem;"><summary class="cursor-pointer t-sm text-dim" style="padding:.25rem 0;">查看逐项判读说明</summary>' +
+        '<ul class="space-y-2" style="margin-top:.5rem; border-top:1px solid var(--border); padding-top:.75rem;">';
+      graded.forEach(function (g) {
+        html += '<li class="t-sm" style="line-height:26px;"><span class="font-medium">' + esc(g.def.name) + '</span><span class="text-dim">（参考 ' + esc(g.def.rangeText) + "）：</span>" + esc(g.grade.note) + "</li>";
+      });
+      html += "</ul></details>";
+    }
+
+    /* 4) 异常与苗头提示 */
+    if (hasHintsOrStreaks()) {
+      html += '<section aria-label="异常与苗头提示" style="margin-top:2rem;">' + sectionTitleHTML("多留意一下", "", true) +
+        '<div class="space-y-3">' + streakCardsHTML() + hintsCardsHTML() + "</div></section>";
+    }
+
+    /* 5) 今天适合多吃 */
+    html += sectionTitleHTML("今天适合多吃",
+      '<button type="button" id="ov-go-advice" class="t-sm text-accent-deep underline underline-offset-4" style="padding:.25rem 0;">看全部建议</button>');
+    if (verdictFoods.length === 0) {
+      html += '<p class="t-sm text-dim" style="line-height:26px;">完善档案并录入指标后，这里会按你的情况推荐食物。</p>';
+    } else {
+      html += '<ul class="divide-y border-y">';
+      verdictFoods.forEach(function (v) {
+        html += '<li class="t-sm" style="padding:.625rem 0;"><span class="font-medium">' + esc(v.food.name) + '</span><span class="text-dim"> — ' + esc(v.reasons[0]) + "</span></li>";
+      });
+      html += "</ul>";
+    }
+
+    /* 6) 健康小结 */
+    html += summarySectionHTML();
+    root.innerHTML = html;
+
+    function overviewSpeechSeq() {
+      if (p.name) return null;
+      if (dueToday.length) return null;
+      var h = now.getHours();
+      var gk = h < 6 ? "g_night" : h < 11 ? "g_morning" : h < 13 ? "g_noon" : h < 18 ? "g_afternoon" : "g_evening";
+      var start = new Date(now.getFullYear(), 0, 0);
+      var ck = "care" + (Math.floor((now.getTime() - start.getTime()) / 86400000) % CARE_LINES.length + 1);
+      var seq = catSeq([gk, GAP_ITEM, ck], [GAP_SENT, "s_ov_norem"]);
+      if (graded.length) {
+        var parts = ["s_ov_latest"], ok = true;
+        graded.slice(0, 6).forEach(function (g, i) {
+          var v = valueSeq(g.def, g.reading.value);
+          if (!v) { ok = false; return; }
+          if (i) parts.push(GAP_ITEM);
+          parts = catSeq(parts, ["m_" + g.def.key], v, verdictSeq(g.grade));
+        });
+        if (!ok || parts === null) return null;
+        seq = catSeq(seq, [GAP_SENT], parts);
+      } else {
+        seq = catSeq(seq, [GAP_SENT, "s_ov_norec"]);
+      }
+      if (seq === null) return null;
+      var hs = hintsSpeechSeq();
+      if (hs === null) return null;
+      if (hs.length) seq = catSeq(seq, [GAP_SENT], hs);
+      return seq;
+    }
+    wireSpeechButton("ov-speech", "听一听今日要点", overviewSpeechSeq);
+    $("ov-go-record").addEventListener("click", function () { showTab("record"); });
+    var ga = $("ov-go-advice");
+    if (ga) ga.addEventListener("click", function () { showTab("advice"); });
+    root.querySelectorAll("[data-summary-period]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        summaryPeriod = Number(btn.getAttribute("data-summary-period"));
+        renderOverview(root);
+      });
+    });
+  }
+  function summarySectionHTML() {
+    var all = recordsDesc();
+    var since = Date.now() - summaryPeriod * 24 * 3600 * 1000;
+    var rows = all.filter(function (r) { return r.ts >= since; });
+    var days = {};
+    rows.forEach(function (r) { days[new Date(r.ts).toLocaleDateString("en-CA")] = true; });
+    var abnormal = 0;
+    rows.forEach(function (r) {
+      var g = gradeOf(r);
+      if (g.level === "warn" || g.level === "danger") abnormal += 1;
+    });
+    function avg(key) {
+      var vs = rows.filter(function (r) { return r.type === key; }).map(function (r) { return r.value; });
+      return vs.length ? vs.reduce(function (a, b) { return a + b; }, 0) / vs.length : null;
+    }
+    var sys = avg("systolic"), glu = avg("glucose_fasting"), weight = avg("weight");
+    var seg = '<div class="seg" role="group" aria-label="小结周期">' +
+      [7, 30].map(function (pd) {
+        return '<button type="button" data-summary-period="' + pd + '" aria-pressed="' + (summaryPeriod === pd ? "true" : "false") + '" class="t-sm" style="padding:.375rem .875rem;">' + (pd === 7 ? "周小结" : "月小结") + "</button>";
+      }).join("") + "</div>";
+    var html = '<section aria-label="健康小结">' + sectionTitleHTML("健康小结", seg, true);
+    if (rows.length === 0) {
+      html += '<p class="t-sm text-dim">这段时间还没有记录。</p>';
+    } else {
+      var cells = [
+        [rows.length + " 条", "记录总数"],
+        [Object.keys(days).length + " 天", "有记录的天数"],
+        [abnormal + " 条", "不在正常范围"],
+        [sys ? sys.toFixed(0) + " mmHg" : "—", "平均收缩压"],
+        [glu ? glu.toFixed(1) + " mmol/L" : "—", "平均空腹血糖"],
+        [weight ? weight.toFixed(1) + " kg" : "—", "平均体重"]
+      ];
+      html += '<div class="grid grid-cols-3 gap-px overflow-hidden rounded border bg-hairline shadow-card">';
+      cells.forEach(function (c) {
+        html += '<div class="bg-surface p-35"><p class="t-lg font-bold tnum">' + esc(c[0]) + '</p><p class="t-xs text-dim" style="margin-top:.125rem;">' + esc(c[1]) + "</p></div>";
+      });
+      html += "</div>";
+    }
+    html += '<p class="t-xs text-dim" style="margin-top:.75rem; line-height:19px;">小结只汇总你自己的记录。连续异常或达到“异常”分级的指标，请按复查提醒及时就医评估。</p></section>';
+    return html;
+  }
+
+  /* ================= 记录（原版 RecordSection） ================= */
+  var recMetric = "systolic";
+  var recWhenEdited = false;
+  var voiceState = "idle", voiceHeard = "", voiceWarn = "";
+  function localNowInput() {
+    var d = new Date();
+    function pad(n) { return String(n).padStart(2, "0"); }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function parseChineseNumberToken(token) {
+    if (/^\d+(\.\d+)?$/.test(token)) return Number(token);
+    var digits = { "零": 0, "一": 1, "幺": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9 };
+    var parts = token.split("点");
+    var intPart = parts[0] || "";
+    if (parts.length === 1 && intPart.length >= 2 && intPart.split("").every(function (ch) { return ch in digits; })) {
+      return Number(intPart.split("").map(function (ch) { return String(digits[ch]); }).join(""));
+    }
+    var total = 0, current = 0, seen = false;
+    for (var i = 0; i < intPart.length; i++) {
+      var ch = intPart[i];
+      if (ch in digits) { current = digits[ch]; seen = true; }
+      else if (ch === "十") { total += (current || 1) * 10; current = 0; seen = true; }
+      else if (ch === "百") { total += (current || 1) * 100; current = 0; seen = true; }
+      else if (ch === "千") { total += (current || 1) * 1000; current = 0; seen = true; }
+      else if (ch === "万") { total = (total + current) * 10000; current = 0; seen = true; }
+      else return null;
+    }
+    if (!seen) return null;
+    var intVal = total + current;
+    var lastUnitIdx = Math.max(intPart.lastIndexOf("百"), intPart.lastIndexOf("千"), intPart.lastIndexOf("万"));
+    if (lastUnitIdx >= 0 && intPart.length - lastUnitIdx === 2) {
+      var tail = intPart[intPart.length - 1] || "";
+      var tailDigit = digits[tail];
+      var unitChar = intPart[lastUnitIdx];
+      if (tailDigit !== undefined && tailDigit > 0 && tail === intPart.slice(lastUnitIdx + 1)) {
+        var unitVal = unitChar === "百" ? 100 : unitChar === "千" ? 1000 : 10000;
+        intVal = total + tailDigit * (unitVal / 10);
+      }
+    }
+    if (parts.length > 1) {
+      var frac = "";
+      var fp = parts[1] || "";
+      for (var j = 0; j < fp.length; j++) {
+        if (fp[j] in digits) frac += String(digits[fp[j]]);
+        else break;
+      }
+      return Number(intVal + "." + (frac || "0"));
+    }
+    return intVal;
+  }
+  function extractSpokenNumbers(text) {
+    var tokens = text.match(/\d+(?:\.\d+)?|[零一幺二两三四五六七八九十百千万]+(?:点[零一幺二三四五六七八九]+)?/g) || [];
+    var nums = [];
+    tokens.forEach(function (t) {
+      var n = parseChineseNumberToken(t);
+      if (n !== null) nums.push(n);
+    });
+    return nums;
+  }
+  var scanOpen = false;
+  function renderRecord(root) {
+    var def = METRIC_MAP[recMetric];
+    var isBpPair = recMetric === "systolic";
+    var rows = recordsOf(recMetric);
+    var html = "";
+    html += '<h1 class="t-2xl font-black tracking-tight">记录测量</h1>';
+    html += speechButtonHTML("rec-speech", "听一听本页说明");
+    html += '<p class="t-sm text-dim" style="margin-top:.25rem;">录入后立即按参考范围判读；标红的指标会出现在总览预警里。</p>';
+    html += '<p class="t-lg font-bold" style="margin-top:.75rem; border-radius:var(--radius); border:1px solid color-mix(in srgb, var(--accent-deep) 40%, var(--border)); background:color-mix(in srgb, var(--accent) 9%, var(--surface)); padding:1rem; line-height:32px; box-shadow:var(--shadow-card);">不用全填，只填您知道的、最近测过的指标就行，其他的空着没关系。一次记一项，慢慢来。</p>';
+
+    /* 拍报告自动填（原版入口外观；拍照识别为完整版功能） */
+    html += '<section aria-label="拍报告自动填" style="margin-top:1.25rem;">';
+    if (!scanOpen) {
+      html += '<button type="button" id="scan-toggle" class="btn-dark flex w-full items-center gap-3 text-left" style="padding:1rem 1.25rem;">' +
+        '<svg aria-hidden="true" viewBox="0 0 24 24" style="height:2.25rem;width:2.25rem;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2.5l2-2.5h7L17.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13.5" r="3.5" /></svg>' +
+        '<span><span class="block t-xl font-black" style="line-height:28px;">拍报告自动填</span>' +
+        '<span class="block t-sm" style="line-height:26px; opacity:.8;">拍体检报告、化验单或血压计屏幕，数值自动填好，您核对一下就行</span></span></button>';
+    } else {
+      html += '<div style="border-radius:var(--radius); border:2px solid var(--text); background:var(--surface); padding:1rem; box-shadow:var(--shadow-card);">' +
+        '<div class="flex items-start justify-between gap-3"><h2 class="t-xl font-black">拍报告自动填</h2>' +
+        '<button type="button" id="scan-toggle" class="t-sm text-dim underline underline-offset-4" style="padding:.25rem .5rem;">收起</button></div>' +
+        '<p class="t-sm text-dim" style="margin-top:.25rem; line-height:26px;">把报告平铺、光线亮一点、拍正拍清楚。识别出来的数值会先列成清单给您核对，您点了「确认保存」才会记下来，不会自己存进去。</p>' +
+        '<p class="t-sm" style="margin-top:.75rem; line-height:26px;">拍照识别是完整版提供的功能，这个独立版里没有这一项。请用下面的表单手动选指标记录，一样方便。</p>' +
+        "</div>";
+    }
+    html += "</section>";
+
+    /* 录入表单 */
+    html += '<form id="rec-form" class="card p-4" style="margin-top:1.25rem;" novalidate><div style="display:flex; flex-direction:column; gap:1rem;">';
+    html += "<div>" +
+      '<label for="rec-metric" class="t-base font-bold">指标（共 ' + METRICS.length + " 项，点下面的框看全部）</label>" +
+      '<p class="t-lg font-bold" style="margin-top:.25rem; line-height:28px;">点这里选指标：血压、血糖、血脂……一共 ' + METRICS.length + " 项，分 " + METRIC_GROUPS.length + " 类，都在里面，往下翻就能看到 ▾</p>" +
+      '<p class="t-lg text-dim" style="margin-top:.25rem; line-height:32px;">不用全填，只填您知道的、最近测过的指标就行，其他的空着没关系。</p>' +
+      '<select id="rec-metric" aria-label="选择要记录的指标，共 ' + METRICS.length + ' 项" class="w-full t-lg font-bold" style="margin-top:.5rem; border-radius:var(--radius-sm); border:2px solid var(--text); background:var(--surface); padding:.875rem .75rem; box-shadow:var(--shadow-card);">';
+    METRIC_GROUPS.forEach(function (g) {
+      var inGroup = METRICS.filter(function (m) { return m.group === g; });
+      html += '<optgroup label="' + esc(g) + "（" + inGroup.length + ' 项）">';
+      inGroup.forEach(function (m) {
+        html += '<option value="' + m.key + '"' + (m.key === recMetric ? " selected" : "") + ">" + esc(m.name) + (m.unit ? "（" + esc(m.unit) + "）" : "") + "</option>";
+      });
+      html += "</optgroup>";
+    });
+    html += "</select>" +
+      '<p class="t-xs text-dim" style="margin-top:.25rem;">参考范围：' + esc(def.rangeText) + "</p></div>";
+
+    /* 说话报数自动填（设备语音识别，与原版同一路径） */
+    html += "<div>" +
+      '<button type="button" id="rec-voice" class="flex w-full items-center gap-3 text-left" style="border-radius:var(--radius); border:2px solid var(--text); background:var(--surface); padding:.875rem 1rem; box-shadow:var(--shadow-card);"' + (voiceState === "listening" ? " disabled" : "") + ">" +
+      '<svg aria-hidden="true" viewBox="0 0 24 24" style="height:1.75rem;width:1.75rem;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>' +
+      '<span><span class="block t-lg font-bold" style="line-height:28px;">' + (voiceState === "listening" ? "正在听，您说吧…" : "说话报数自动填") + "</span>" +
+      '<span class="block t-sm text-dim" style="line-height:26px;">' + (isBpPair ? "点一下直接说，比如「一百二，八十」" : "点一下直接说数值，比如「五点八」") + "</span></span></button>";
+    if (voiceState === "done") {
+      html += '<p role="status" class="t-sm text-dim" style="margin-top:.5rem; line-height:26px;">听到您说「' + esc(voiceHeard) + "」，已经填好了，请核对一下数字对不对，再点保存。</p>";
+      if (voiceWarn) {
+        html += '<p role="alert" class="t-sm font-bold" style="margin-top:.5rem; border-radius:var(--radius); border:1px solid var(--warn); background:var(--surface); padding:.625rem .75rem; line-height:26px;"><span aria-hidden="true">⚠</span> ' + esc(voiceWarn) + "</p>";
+      }
+    }
+    if (voiceState === "failed") {
+      html += '<p role="status" class="t-sm text-dim" style="margin-top:.5rem; line-height:26px;">刚才没听清，没关系：再点一次慢慢说，或者直接在下面填数字，一样方便。</p>';
+    }
+    if (voiceState === "unsupported") {
+      html += '<p role="status" class="t-sm text-dim" style="margin-top:.5rem; line-height:26px;">这台设备暂时不支持说话输入，用下面填数字的方式记录就行。</p>';
+    }
+    html += "</div>";
+
+    /* 数值 */
+    html += '<div' + (isBpPair ? ' class="grid grid-cols-2 gap-3"' : "") + "><div>" +
+      '<label for="rec-value" class="t-sm font-medium">' + (isBpPair ? "收缩压（高压）" : "数值") + "</label>" +
+      '<input id="rec-value" type="number" inputmode="decimal" step="any" class="field w-full t-2xl font-bold tnum" style="margin-top:.25rem; padding:.75rem .75rem;" placeholder="' + esc((def.rangeText.split("（")[0] || "").split(" / ")[0] || "") + '" />' +
+      "</div>";
+    if (isBpPair) {
+      html += "<div>" +
+        '<label for="rec-value2" class="t-sm font-medium">舒张压（低压）</label>' +
+        '<input id="rec-value2" type="number" inputmode="numeric" class="field w-full t-2xl font-bold tnum" style="margin-top:.25rem; padding:.75rem .75rem;" placeholder="60–80" />' +
+        "</div>";
+    }
+    html += "</div>";
+    html += '<p class="t-xs text-dim" style="line-height:19px;">' +
+      (isBpPair ? "血压小提示：舒张压会以单独一条记录保存，脉搏请选“脉搏”指标另录。"
+        : recMetric === "period" ? "经期记录：开始当天数值填 1 即可，用于回看周期。" : "") + "</p>";
+    html += '<div class="grid grid-cols-2 gap-3"><div>' +
+      '<label for="rec-when" class="t-sm font-medium">测量时间</label>' +
+      '<input id="rec-when" type="datetime-local" class="field w-full" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + localNowInput() + '" />' +
+      "</div><div>" +
+      '<label for="rec-note" class="t-sm font-medium">备注（可选）</label>' +
+      '<input id="rec-note" class="field w-full" style="margin-top:.25rem; padding:.625rem .75rem;" placeholder="如：晨起、饭后" />' +
+      "</div></div>";
+    html += '<p role="alert" class="t-sm text-danger" id="rec-error" style="display:none;"></p>';
+    html += '<p role="status" class="t-sm" id="rec-saved" style="display:none; border-left:2px solid var(--accent); background:var(--bg); padding:.75rem; line-height:26px;"></p>';
+    html += '<button type="submit" class="btn-primary w-full">保存并判读</button>';
+    html += "</div></form>";
+
+    /* 趋势 */
+    html += sectionTitleHTML(esc(def.name) + "趋势");
+    if (rows.length < 2) {
+      html += '<p class="t-sm text-dim">同一指标记录满 2 次后，这里会画出趋势曲线。</p>';
+    } else {
+      html += '<div class="card p-4" role="img" aria-label="' + esc(def.name) + '趋势曲线">' + chartSVG(recMetric) + chartLegendHTML(recMetric) + "</div>";
+    }
+
+    /* 历史 */
+    html += sectionTitleHTML("历史记录");
+    if (rows.length === 0) {
+      html += '<p class="t-sm text-dim">这个指标还没有记录。</p>';
+    } else {
+      html += '<ul class="divide-y border-y">';
+      rows.slice(0, 50).forEach(function (r) {
+        var g = gradeOf(r);
+        html += '<li class="flex items-center gap-3" style="padding:.625rem 0;">' +
+          '<span aria-hidden="true" class="shrink-0" style="height:.5rem; width:.5rem; border-radius:999px; background:' + levelColor(g.level) + ';"></span>' +
+          '<span class="font-bold tnum">' + r.value + '<span class="t-xs font-medium text-dim" style="margin-left:.25rem; font-weight:400;">' + esc(def.unit) + "</span></span>" +
+          labelBadgeHTML(g, "t-xs") +
+          '<span class="flex-1 text-right t-xs text-dim">' + esc(fmtTime(r.ts)) + (r.note ? " · " + esc(r.note) : "") + "</span>" +
+          '<button type="button" class="t-sm text-dim" style="padding:.25rem .5rem;" data-del-rec="' + r.id + '" aria-label="删除 ' + esc(fmtTime(r.ts)) + " 的" + esc(def.name) + '记录">删除</button>' +
+          "</li>";
+      });
+      html += "</ul>";
+    }
+    root.innerHTML = html;
+
+    wireSpeechButton("rec-speech", "听一听本页说明", function () {
+      return ["s_rec1", GAP_SENT, "s_rec2", GAP_SENT, "s_rec3"];
+    });
+    var scanBtn = $("scan-toggle");
+    if (scanBtn) scanBtn.addEventListener("click", function () { scanOpen = !scanOpen; renderRecord(root); });
+    $("rec-metric").addEventListener("change", function () {
+      recMetric = this.value;
+      voiceState = "idle"; voiceWarn = ""; voiceHeard = "";
+      renderRecord(root);
+    });
+    $("rec-when").addEventListener("change", function () { recWhenEdited = true; });
+    $("rec-voice").addEventListener("click", startVoiceInput);
+    $("rec-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      submitRecord(root);
+    });
+    root.querySelectorAll("[data-del-rec]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-del-rec");
+        state.records = state.records.filter(function (r) { return String(r.id) !== String(id); });
+        save();
+        renderRecord(root);
+      });
+    });
+  }
+  function startVoiceInput() {
+    var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Ctor) { voiceState = "unsupported"; renderRecord($("view-root")); return; }
+    var rec = new Ctor();
+    rec.lang = "zh-CN";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = function (e) {
+      var text = e.results[0][0].transcript;
+      voiceHeard = text;
+      var nums = extractSpokenNumbers(text);
+      var isBpPair = recMetric === "systolic";
+      if (nums.length > 0) {
+        var vEl = $("rec-value");
+        if (vEl) vEl.value = String(nums[0]);
+        if (isBpPair && nums[1] !== undefined) {
+          var v2El = $("rec-value2");
+          if (v2El) v2El.value = String(nums[1]);
+        }
+        var rows = recordsOf(recMetric);
+        voiceWarn = recognitionWarning(recMetric, nums[0], rows) ||
+          (isBpPair && nums[1] !== undefined ? recognitionWarning("diastolic", nums[1], []) : null) || "";
+        voiceState = "done";
+      } else {
+        voiceState = "failed";
+      }
+      renderRecord($("view-root"));
+      if (voiceState === "done") {
+        var vEl2 = $("rec-value");
+        if (vEl2) vEl2.value = String(nums[0]);
+        if (isBpPair && nums[1] !== undefined) {
+          var v2El2 = $("rec-value2");
+          if (v2El2) v2El2.value = String(nums[1]);
+        }
+      }
+    };
+    rec.onerror = function () { voiceState = "failed"; renderRecord($("view-root")); };
+    rec.onend = function () {
+      if (voiceState === "listening") { voiceState = "idle"; renderRecord($("view-root")); }
+    };
+    voiceState = "listening";
+    renderRecord($("view-root"));
+    try { rec.start(); } catch (e) { voiceState = "failed"; renderRecord($("view-root")); }
+  }
+  function submitRecord(root) {
+    var def = METRIC_MAP[recMetric];
+    var isBpPair = recMetric === "systolic";
+    var errEl = $("rec-error"), savedEl = $("rec-saved");
+    function showErr(msg) { errEl.textContent = msg; errEl.style.display = ""; savedEl.style.display = "none"; }
+    errEl.style.display = "none";
+    savedEl.style.display = "none";
+    var value = $("rec-value").value;
+    var value2 = isBpPair ? $("rec-value2").value : "";
+    var when = $("rec-when").value;
+    var note = $("rec-note").value.trim();
+    if (!value || isNaN(Number(value))) { showErr("请填写测量数值。"); return; }
+    if (isBpPair && (!value2 || isNaN(Number(value2)))) { showErr("血压请同时填写收缩压和舒张压（舒张压填在第二格）。"); return; }
+    var v = Number(value);
+    var range = PLAUSIBLE_RANGES[recMetric];
+    if (range && (v < range[0] || v > range[1])) {
+      showErr("这个数值看起来不太对：" + def.name + "一般在 " + range[0] + "–" + range[1] + def.unit + " 之间，是不是多打了一位、或者小数点打错了？核对一下再保存。");
+      return;
+    }
+    if (isBpPair && value2) {
+      var v2 = Number(value2);
+      var range2 = PLAUSIBLE_RANGES.diastolic;
+      if (range2 && (v2 < range2[0] || v2 > range2[1])) {
+        showErr("舒张压这个数值看起来不太对：一般在 " + range2[0] + "–" + range2[1] + "mmHg 之间，是不是多打了一位？核对一下再保存。");
+        return;
+      }
+      if (v2 >= v) { showErr("舒张压（低压）一般比收缩压（高压）低——两个数是不是填反了？核对一下再保存。"); return; }
+    }
+    var ts = when ? new Date(when).getTime() : Date.now();
+    if (!isNaN(ts) && ts > Date.now() + 10 * 60 * 1000) {
+      showErr("测量时间选到了将来——还没测的数先别记。把时间改成刚才或之前的时间，再保存。");
+      return;
+    }
+    if (isNaN(ts)) ts = Date.now();
+    var rowsBefore = recordsOf(recMetric);
+    state.records.push({ id: uid(), type: recMetric, ts: ts, value: v, note: note });
+    if (isBpPair && value2) {
+      state.records.push({ id: uid(), type: "diastolic", ts: ts, value: Number(value2), note: note });
+    }
+    save();
+    var g = def.grade(v, { sex: sexKey() });
+    var msg = "记好了，您坚持记录，就是对自己最好的照顾。这次的" + def.name + "是 " + value + def.unit + "，结论：" + verdictWord(g) + "。" + g.note;
+    if (g.level === "danger") {
+      msg += " 先别慌，咱们一步一步来：第一，先坐下来歇一会儿，别急着活动；第二，隔几分钟再量一次，确认不是量错了；第三，要是再量还是这样，或者人有头晕、胸闷这些不舒服，就让家里人陪您去医院看看，查清楚了大家都安心。";
+    } else if (g.level === "warn") {
+      msg += " 不用太担心，咱们先从吃饭、睡觉、活动这些日常上慢慢调，过两天再量一次看看变化。";
+    }
+    if (isBpPair && value2) {
+      var dDef = METRIC_MAP.diastolic;
+      var dg = dDef.grade(Number(value2), { sex: sexKey() });
+      msg += " 舒张压 " + value2 + "mmHg：" + verdictWord(dg) + "。" + dg.note;
+    }
+    if (recMetric === "mood" && v <= 2) {
+      msg += " 今天心里不太痛快，我们记下了。别一个人闷着：出去慢慢走一圈、晒晒太阳，或者给儿女、老朋友打个电话聊聊，都会松快些。要是连着好多天都提不起劲，记得跟家里人说一声，也可以去医院聊聊，不丢人。";
+    }
+    if (recMetric === "stress" && v >= 4) {
+      msg += " 今天压力有点大，先放一放手里的事：喝杯温水、到窗边站一会儿、慢慢深呼吸几次。事情一件一件来，身体最要紧。";
+    }
+    var base = personalBaseline(recMetric, ts);
+    var bNote = baselineNote(def, v, base);
+    if (bNote) msg += " " + bNote;
+    renderRecord(root);
+    var savedEl2 = $("rec-saved");
+    savedEl2.textContent = msg;
+    savedEl2.style.display = "";
+    if (!recWhenEdited) {
+      var whenEl = $("rec-when");
+      if (whenEl) whenEl.value = localNowInput();
+    }
+    void rowsBefore;
+  }
+  /* 趋势图（手写 SVG，对应原版 recharts 呈现：参考带 + 图例） */
+  function chartSVG(type) {
+    var def = METRIC_MAP[type];
+    var rows = recordsOf(type).slice(0, 30).reverse();
+    var band = normalBand(type);
+    var W = 560, H = 210, PL = 48, PR = 12, PT = 12, PB = 26;
+    var vals = rows.map(function (r) { return r.value; });
+    var dMin = Math.min.apply(null, vals), dMax = Math.max.apply(null, vals);
+    var yLo = Math.floor(Math.min(dMin, band ? band[0] : dMin));
+    var yHi = Math.ceil(Math.max(dMax, band ? band[1] : dMax));
+    if (yHi <= yLo) yHi = yLo + 1;
+    function X(i) { return PL + (W - PL - PR) * (rows.length === 1 ? 0.5 : i / (rows.length - 1)); }
+    function Y(v) { return PT + (H - PT - PB) * (1 - (v - yLo) / (yHi - yLo)); }
+    var out = '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%; height:auto; display:block;" aria-hidden="true">';
+    var ticks = 4;
+    for (var i = 0; i <= ticks; i++) {
+      var tv = yLo + (yHi - yLo) * (i / ticks);
+      var ty = Y(tv);
+      out += '<line x1="' + PL + '" y1="' + ty + '" x2="' + (W - PR) + '" y2="' + ty + '" stroke="var(--hairline)" stroke-width="1" stroke-dasharray="2 5"/>';
+      out += '<text x="' + (PL - 6) + '" y="' + (ty + 4) + '" text-anchor="end" font-size="12" fill="var(--dim)">' + (Math.round(tv * 100) / 100) + "</text>";
+    }
+    if (band) {
+      out += '<rect x="' + PL + '" y="' + Y(band[1]) + '" width="' + (W - PL - PR) + '" height="' + Math.max(0, Y(band[0]) - Y(band[1])) + '" fill="var(--accent)" opacity="0.09"/>';
+      out += '<line x1="' + PL + '" y1="' + Y(band[0]) + '" x2="' + (W - PR) + '" y2="' + Y(band[0]) + '" stroke="var(--accent-deep)" stroke-opacity="0.4" stroke-dasharray="5 4"/>';
+      out += '<line x1="' + PL + '" y1="' + Y(band[1]) + '" x2="' + (W - PR) + '" y2="' + Y(band[1]) + '" stroke="var(--accent-deep)" stroke-opacity="0.4" stroke-dasharray="5 4"/>';
+    }
+    out += '<line x1="' + PL + '" y1="' + (H - PB) + '" x2="' + (W - PR) + '" y2="' + (H - PB) + '" stroke="var(--hairline)"/>';
+    var pts = rows.map(function (r, idx) { return X(idx).toFixed(1) + "," + Y(r.value).toFixed(1); }).join(" ");
+    out += '<polyline fill="none" stroke="var(--accent-deep)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + pts + '"/>';
+    rows.forEach(function (r, idx) {
+      out += '<circle cx="' + X(idx).toFixed(1) + '" cy="' + Y(r.value).toFixed(1) + '" r="3.5" fill="var(--surface)" stroke="var(--accent-deep)" stroke-width="2"/>';
+    });
+    var labelIdx = {};
+    labelIdx[0] = true;
+    labelIdx[rows.length - 1] = true;
+    if (rows.length > 2) labelIdx[Math.floor((rows.length - 1) / 2)] = true;
+    Object.keys(labelIdx).forEach(function (k) {
+      var idx = Number(k);
+      out += '<text x="' + X(idx) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12" fill="var(--dim)">' + fmtDay(rows[idx].ts) + "</text>";
+    });
+    out += "</svg>";
+    void def;
+    return out;
+  }
+  function chartLegendHTML(type) {
+    var def = METRIC_MAP[type];
+    var band = normalBand(type);
+    var html = '<div class="flex flex-wrap items-center gap-x-5 gap-y-1 t-xs text-dim" style="margin-top:.5rem; padding:0 .125rem;">' +
+      '<span class="inline-flex items-center gap-15"><span aria-hidden="true" style="display:inline-block; height:2px; width:1.25rem; border-radius:2px; background:var(--accent-deep);"></span>' + esc(def.name) + "测量值</span>";
+    if (band) {
+      html += '<span class="inline-flex items-center gap-15"><span aria-hidden="true" style="display:inline-block; height:.75rem; width:1.25rem; border-radius:3px; background:color-mix(in srgb, var(--accent) 16%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-deep) 35%, transparent);"></span>正常参考范围 ' + band[0] + "–" + band[1] + esc(def.unit) + "</span>";
+    }
+    return html + "</div>";
+  }
+
+  /* ================= 建议（原版 AdviceSection） ================= */
+  var adviceSearch = "", adviceCategory = "全部";
+  function dietListHTML(title, color, items, emptyText) {
+    var html = '<section aria-label="' + esc(title) + '">' +
+      '<div class="flex items-end justify-between" style="margin-bottom:.875rem;"><h2 class="t-xl font-black tracking-tight"><span class="flex items-center gap-2"><span aria-hidden="true" style="display:inline-block; height:.625rem; width:.625rem; border-radius:999px; background:' + color + ';"></span>' + esc(title) + "</span></h2></div>";
+    if (items.length === 0) {
+      html += '<p class="t-sm text-dim">' + esc(emptyText) + "</p>";
+    } else {
+      html += '<ul class="divide-y border-y">';
+      items.forEach(function (v) {
+        html += '<li style="padding:.75rem 0;"><span class="font-medium">' + esc(v.food.name) + '</span><span class="t-xs text-dim" style="margin-left:.5rem;">' + esc(v.food.cat) + "</span>" +
+          '<p class="t-sm text-dim" style="margin-top:.25rem; line-height:26px;">' + esc(v.reasons.join("；")) + (v.tier !== "moderate" && v.food.note ? "。" + esc(v.food.note) : "") + "</p></li>";
+      });
+      html += "</ul>";
+    }
+    return html + "</section>";
+  }
+  function adviceListHTML(title, items) {
+    var html = '<section aria-label="' + esc(title) + '">' + sectionTitleHTML(title, "", true) + '<ul class="space-y-3">';
+    items.forEach(function (it) {
+      html += '<li class="card p-4"><p class="t-lg font-bold" style="line-height:28px;">' + esc(it.title) + '</p><p class="t-sm text-dim" style="margin-top:.25rem; line-height:28px;">' + esc(it.detail) + "</p></li>";
+    });
+    return html + "</ul></section>";
+  }
+  function renderAdvice(root) {
+    var p = profile();
+    var concerns = deriveConcerns();
+    var verdicts = FOODS.map(function (f) { return judgeFood(f, concerns); });
+    var more = verdicts.filter(function (v) { return v.tier === "more"; });
+    var avoid = verdicts.filter(function (v) { return v.tier === "avoid"; });
+    var categories = ["全部"];
+    FOODS.forEach(function (f) { if (categories.indexOf(f.cat) < 0) categories.push(f.cat); });
+    var library = FOODS.filter(function (f) {
+      return (adviceCategory === "全部" || f.cat === adviceCategory) &&
+        (adviceSearch.trim() === "" || f.name.indexOf(adviceSearch.trim()) >= 0);
+    });
+    var concernLabels = (p.tags || []).filter(function (t) { return !!TAG_TO_CONCERN[t]; });
+    var advice = buildAdviceSections(conditionKeys(), abnormalForNotes(), p.age);
+    var dailyNotes = buildDailyNotes(conditionKeys(), abnormalForNotes());
+
+    var html = "";
+    html += '<h1 class="t-2xl font-black tracking-tight">健康建议</h1>';
+    html += speechButtonHTML("adv-speech", "听一听本页建议");
+    html += '<p class="t-sm text-dim" style="margin-top:.25rem; line-height:26px;">按你的病史标签' + (concernLabels.length ? "（" + esc(concernLabels.join("、")) + "）" : "") + "与最新指标自动生成；指标变化后建议会跟着变。包括饮食、运动、睡眠、日常习惯、注意事项和复查六部分，慢慢看。</p>";
+    if (concerns.length === 0) {
+      html += '<p class="empty t-sm text-dim" style="margin-top:.75rem; padding:1rem; line-height:26px;">你目前没有病史标签、指标也都在正常范围：下面按一般健康生活展示。想让它更贴合你，去「我的」里补填档案，或先录入几项指标。</p>';
+    }
+    html += sectionTitleHTML("饮食建议");
+    html += dietListHTML("宜多吃", "var(--accent)", more, "暂无特别推荐，按均衡饮食即可。");
+    html += dietListHTML("忌吃 / 少吃", "var(--danger)", avoid, "按你目前的情况，没有需要特别忌口的食物（加工食品与酒仍建议少碰）。");
+    html += adviceListHTML("运动建议", advice.exercise);
+    html += adviceListHTML("睡眠建议", advice.sleep);
+    html += adviceListHTML("日常习惯建议", advice.habits);
+    html += adviceListHTML("日常注意事项", dailyNotes.map(function (n) { return { title: n.title, detail: n.detail }; }));
+    html += adviceListHTML("复查建议", advice.recheck);
+
+    html += sectionTitleHTML("食物库");
+    html += '<div class="flex gap-2">' +
+      '<input aria-label="搜索食物" id="adv-search" class="field t-sm" style="min-width:0; flex:1; padding:.625rem .75rem;" value="' + esc(adviceSearch) + '" placeholder="搜索食物，如：豆腐" />' +
+      '<select aria-label="食物分类" id="adv-category" class="field t-sm" style="padding:.625rem .5rem;">' +
+      categories.map(function (c) { return '<option value="' + esc(c) + '"' + (c === adviceCategory ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") +
+      "</select></div>";
+    html += '<ul class="divide-y border-y" style="margin-top:.75rem;">';
+    library.forEach(function (f) {
+      var v = judgeFood(f, concerns);
+      var badge = v.tier === "avoid"
+        ? '<span class="badge badge-danger t-xs shrink-0">忌吃/少吃</span>'
+        : v.tier === "more"
+          ? '<span class="badge badge-normal t-xs shrink-0">宜多吃</span>'
+          : '<span class="badge badge-unknown t-xs shrink-0">适量</span>';
+      html += '<li style="padding:.75rem 0;"><div class="flex items-baseline justify-between gap-2"><span class="font-medium">' + esc(f.name) + "</span>" + badge + "</div>" +
+        '<p class="t-xs text-dim" style="margin-top:.25rem; line-height:19px;">嘌呤约 ' + f.purine + "mg/100g · 升糖 " + f.gi + " · 钠 " + f.sodium + " · 脂肪 " + f.fat + " · 糖 " + f.sugar + "</p>" +
+        '<p class="t-sm" style="margin-top:.25rem; line-height:26px;">' + esc(v.reasons.join("；")) + (v.tier !== "moderate" && f.note ? "。" + esc(f.note) : "") + "</p></li>";
+    });
+    if (library.length === 0) {
+      html += '<li class="t-sm text-dim" style="padding:1rem 0;">没有找到这种食物。</li>';
+    }
+    html += "</ul>";
+    html += '<p class="t-xs text-dim" style="margin-top:.75rem; line-height:19px;">数值口径：嘌呤为每 100g 可食部的常见参考量级（中国食物成分表及临床营养分级），升糖/钠/脂肪/糖为相对等级，个体烹饪方式会影响实际摄入。适量类食物未逐条列出，按均衡份量食用即可。</p>';
+    root.innerHTML = html;
+
+    wireSpeechButton("adv-speech", "听一听本页建议", function () {
+      function foodNames(items) {
+        var out = [];
+        for (var i = 0; i < items.length; i++) {
+          var k = FOOD_CLIP[items[i].food.name];
+          if (!k) return null;
+          if (i) out.push(GAP_ITEM);
+          out.push(k);
+        }
+        return out;
+      }
+      var seq = ["s_adv_title", GAP_SENT, "s_adv_more"];
+      if (more.length) {
+        var mn = foodNames(more.slice(0, 5));
+        if (!mn) return null;
+        seq = catSeq(seq, [GAP_ITEM], mn);
+      } else {
+        seq = catSeq(seq, [GAP_ITEM, "s_adv_balanced"]);
+      }
+      if (seq === null) return null;
+      if (avoid.length) {
+        var an = foodNames(avoid.slice(0, 5));
+        if (!an) return null;
+        seq = catSeq(seq, [GAP_SENT, "s_adv_avoid", GAP_ITEM], an);
+        if (seq === null) return null;
+      }
+      var exT = advice.exercise[0] ? ADVICE_TITLE_CLIP[advice.exercise[0].title] : null;
+      var slT = advice.sleep[0] ? ADVICE_TITLE_CLIP[advice.sleep[0].title] : null;
+      var rcPick = advice.recheck[advice.recheck.length - 2] ? advice.recheck[advice.recheck.length - 2] : advice.recheck[0];
+      var rcT = rcPick ? ADVICE_TITLE_CLIP[rcPick.title] : null;
+      if (!exT || !slT || !rcT) return null;
+      return catSeq(seq, [GAP_SENT, "s_adv_ex", GAP_ITEM, exT, GAP_SENT, "s_adv_sl", GAP_ITEM, slT, GAP_SENT, "s_adv_rc", GAP_ITEM, rcT]);
+    });
+    $("adv-search").addEventListener("input", function () {
+      adviceSearch = this.value;
+      var pos = this.selectionStart;
+      renderAdvice(root);
+      var el = $("adv-search");
+      el.focus();
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    });
+    $("adv-category").addEventListener("change", function () {
+      adviceCategory = this.value;
+      renderAdvice(root);
+    });
+  }
+
+  /* ================= 提醒（原版 RemindSection） ================= */
+  var medScanOpen = false;
+  var remFormOpen = false;
+  var remEditingId = null;
+  var remFormState = null;
+  function renderRemind(root) {
+    var dueToday = state.reminders.filter(reminderDueToday)
+      .slice().sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+    var sorted = state.reminders.slice().sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+    var html = "";
+    html += '<h1 class="t-2xl font-black tracking-tight">提醒</h1>';
+    html += speechButtonHTML("rem-speech", "听一听本页说明");
+    html += '<p class="t-sm text-dim" style="margin-top:.25rem; line-height:26px;">用药、测量、复查、饮水、久坐——每条提醒都能单独开关、改时间、改重复日。提醒在你打开本页和总览时展示；用药只提醒时间，是否服药、吃什么药永远以医嘱为准。</p>';
+
+    html += sectionTitleHTML("今日到期", '<span class="t-xs text-dim">' + dueToday.length + " 条到期</span>");
+    if (dueToday.length === 0) {
+      html += '<p class="t-sm text-dim">今天没有到期的提醒。</p>';
+    } else {
+      html += '<ul class="divide-y border-y">';
+      dueToday.forEach(function (r) {
+        html += '<li class="flex items-baseline gap-3 t-sm" style="padding:.625rem 0;">' +
+          '<span class="font-bold tnum">' + esc(r.time) + "</span>" +
+          '<span class="flex-1">' + esc(r.title) + '<span class="block t-xs text-accent-deep">' + esc(careLineForReminder(r.kind)) + "</span></span>" +
+          '<span class="t-xs text-dim">' + esc(kindLabel(r.kind)) + "</span></li>";
+      });
+      html += "</ul>";
+    }
+
+    /* 拍药盒建提醒（原版入口外观；拍照识别为完整版功能） */
+    html += '<section aria-label="拍药盒建提醒" style="margin-top:1.5rem;">';
+    if (!medScanOpen) {
+      html += '<button type="button" id="med-toggle" class="flex w-full items-center gap-3 text-left" style="border-radius:var(--radius); border:2px solid var(--text); background:var(--surface); padding:1rem 1.25rem; box-shadow:var(--shadow-card);">' +
+        '<svg aria-hidden="true" viewBox="0 0 24 24" style="height:2rem;width:2rem;flex-shrink:0;" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2.5l2-2.5h7L17.5 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" /><circle cx="12" cy="13.5" r="3.5" /></svg>' +
+        '<span><span class="block t-xl font-black" style="line-height:28px;">拍药盒建提醒</span>' +
+        '<span class="block t-sm text-dim" style="line-height:26px;">拍一下您自己的药盒，药名和吃法自动读出来，核对后一键建成每天的吃药提醒</span></span></button>';
+    } else {
+      html += '<div style="border-radius:var(--radius); border:2px solid var(--text); background:var(--surface); padding:1rem; box-shadow:var(--shadow-card);">' +
+        '<div class="flex items-start justify-between gap-3"><h2 class="t-xl font-black">拍药盒建提醒</h2>' +
+        '<button type="button" id="med-toggle" class="t-sm text-dim underline underline-offset-4" style="padding:.25rem .5rem;">收起</button></div>' +
+        '<p class="t-sm text-dim" style="margin-top:.25rem; line-height:26px;">只读您药盒上印的字，不会给您推荐任何药。读出来的内容先给您核对，改对了再点「创建提醒」。</p>' +
+        '<p class="t-sm" style="margin-top:.75rem; line-height:26px;">拍照识别是完整版提供的功能，这个独立版里没有这一项。请用下面的「+ 新建提醒」手写药名和时间，也一样能建每天的吃药提醒。</p>' +
+        "</div>";
+    }
+    html += "</section>";
+
+    html += sectionTitleHTML("全部提醒",
+      '<button type="button" id="rem-new" class="btn-primary btn-sm t-sm" style="padding-left:1rem; padding-right:1rem;">' + (remFormOpen ? "收起" : "+ 新建提醒") + "</button>");
+    if (remFormOpen || remEditingId !== null) {
+      html += reminderFormHTML();
+    }
+    if (sorted.length === 0) {
+      html += '<p class="t-sm text-dim" style="line-height:26px;">还没有提醒。建议至少建三条：晨起测血压、固定服药时间（按医嘱）、每 2 小时饮水/起身。</p>';
+    } else {
+      html += '<ul class="divide-y border-y">';
+      sorted.forEach(function (r) {
+        var on = r.enabled !== false;
+        html += '<li class="flex items-center gap-3" style="padding:.75rem 0;">' +
+          '<div class="flex-1"><p class="t-sm font-medium">' + esc(r.title) +
+          '<span class="t-xs text-dim" style="margin-left:.5rem; font-weight:400;">' + esc(kindLabel(r.kind)) + "</span></p>" +
+          '<p class="t-xs text-dim tnum" style="margin-top:.125rem;">' + esc(r.time) + " · " + esc(daysLabel(r.days)) + (r.note ? " · " + esc(r.note) : "") + "</p></div>" +
+          '<button type="button" role="switch" aria-checked="' + (on ? "true" : "false") + '" aria-label="' + esc(r.title) + '开关" class="switch-btn" style="background:' + (on ? "var(--accent)" : "var(--surface-alt)") + ';" data-rem-toggle="' + r.id + '">' +
+          '<span class="switch-knob" style="' + (on ? "right:.125rem;" : "left:.125rem;") + '"></span></button>' +
+          '<button type="button" class="t-sm text-dim" style="padding:.25rem .5rem;" data-rem-edit="' + r.id + '">编辑</button>' +
+          '<button type="button" class="t-sm text-dim" style="padding:.25rem .5rem;" data-rem-del="' + r.id + '" aria-label="删除提醒 ' + esc(r.title) + '">删除</button>' +
+          "</li>";
+      });
+      html += "</ul>";
+    }
+    root.innerHTML = html;
+
+    wireSpeechButton("rem-speech", "听一听本页说明", function () {
+      if (dueToday.length) return null;
+      return ["s_rem_title", GAP_SENT, "s_ov_norem", GAP_SENT, "s_rem_tail"];
+    });
+    var medBtn = $("med-toggle");
+    if (medBtn) medBtn.addEventListener("click", function () { medScanOpen = !medScanOpen; renderRemind(root); });
+    $("rem-new").addEventListener("click", function () {
+      remEditingId = null;
+      remFormState = null;
+      remFormOpen = !remFormOpen;
+      renderRemind(root);
+    });
+    if (remFormOpen || remEditingId !== null) wireReminderForm(root);
+    root.querySelectorAll("[data-rem-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-rem-toggle");
+        state.reminders.forEach(function (r) { if (String(r.id) === String(id)) r.enabled = r.enabled === false ? true : false; });
+        save();
+        renderRemind(root);
+      });
+    });
+    root.querySelectorAll("[data-rem-edit]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        remEditingId = btn.getAttribute("data-rem-edit");
+        remFormOpen = false;
+        remFormState = null;
+        renderRemind(root);
+      });
+    });
+    root.querySelectorAll("[data-rem-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-rem-del");
+        state.reminders = state.reminders.filter(function (r) { return String(r.id) !== String(id); });
+        save();
+        renderRemind(root);
+      });
+    });
+  }
+  function reminderFormHTML() {
+    var initial = null;
+    if (remEditingId !== null) {
+      state.reminders.forEach(function (r) { if (String(r.id) === String(remEditingId)) initial = r; });
+    }
+    if (!remFormState) {
+      remFormState = {
+        kind: initial ? initial.kind : "measure",
+        title: initial ? initial.title : "",
+        time: initial ? initial.time : "08:00",
+        note: initial ? (initial.note || "") : "",
+        daily: !initial || initial.days === "daily",
+        weekdays: initial && initial.days !== "daily" ? initial.days.split(",").map(function (s) { return Number(s); }) : [1, 2, 3, 4, 5, 6, 7],
+        error: ""
+      };
+    }
+    var s = remFormState;
+    var html = '<form id="rem-form" class="card p-4" style="margin-bottom:1rem;" novalidate><div style="display:flex; flex-direction:column; gap:1rem;">';
+    html += '<div class="grid grid-cols-2 gap-3"><div>' +
+      '<label for="rm-kind" class="t-sm font-medium">种类</label>' +
+      '<select id="rm-kind" class="field w-full t-sm" style="margin-top:.25rem; padding:.625rem .75rem;">' +
+      REMINDER_KINDS.map(function (k) { return '<option value="' + k.key + '"' + (k.key === s.kind ? " selected" : "") + ">" + esc(k.label) + "</option>"; }).join("") +
+      "</select></div><div>" +
+      '<label for="rm-time" class="t-sm font-medium">时间</label>' +
+      '<input id="rm-time" type="time" class="field w-full t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + esc(s.time) + '" />' +
+      "</div></div>";
+    html += "<div>" +
+      '<label for="rm-title" class="t-sm font-medium">标题</label>' +
+      '<input id="rm-title" class="field w-full t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + esc(s.title) + '" placeholder="如：测晨起血压 / 按医嘱服药 / 复查血糖" />' +
+      "</div>";
+    html += "<fieldset><legend class=" + '"t-sm font-medium"' + ">重复</legend>" +
+      '<div style="margin-top:.5rem; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem;">' +
+      '<button type="button" class="chip t-sm" id="rm-daily" aria-pressed="' + (s.daily ? "true" : "false") + '" style="padding:.5rem 1rem;">每天</button>';
+    WEEKDAY_LABELS.forEach(function (label, i) {
+      var day = i + 1;
+      var active = !s.daily && s.weekdays.indexOf(day) >= 0;
+      html += '<button type="button" class="chip t-sm" data-rm-day="' + day + '" aria-pressed="' + (active ? "true" : "false") + '" aria-label="周' + label + '" style="height:2.5rem; width:2.5rem;">' + label + "</button>";
+    });
+    html += "</div></fieldset>";
+    html += "<div>" +
+      '<label for="rm-note" class="t-sm font-medium">备注（可选）</label>' +
+      '<input id="rm-note" class="field w-full t-sm" style="margin-top:.25rem; padding:.625rem .75rem;" value="' + esc(s.note) + '" placeholder="如：服药后记录血压" />' +
+      "</div>";
+    if (s.error) html += '<p role="alert" class="t-sm text-danger">' + esc(s.error) + "</p>";
+    html += '<button type="submit" class="btn-primary w-full">' + (initial ? "保存修改" : "创建提醒") + "</button>";
+    html += "</div></form>";
+    return html;
+  }
+  function wireReminderForm(root) {
+    var s = remFormState;
+    $("rm-daily").addEventListener("click", function () {
+      s.daily = true;
+      s.title = $("rm-title").value; s.note = $("rm-note").value; s.time = $("rm-time").value; s.kind = $("rm-kind").value;
+      renderRemind(root);
+    });
+    root.querySelectorAll("[data-rm-day]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var day = Number(btn.getAttribute("data-rm-day"));
+        s.daily = false;
+        var idx = s.weekdays.indexOf(day);
+        if (idx >= 0) s.weekdays.splice(idx, 1);
+        else s.weekdays.push(day);
+        s.title = $("rm-title").value; s.note = $("rm-note").value; s.time = $("rm-time").value; s.kind = $("rm-kind").value;
+        renderRemind(root);
+      });
+    });
+    $("rem-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      s.kind = $("rm-kind").value;
+      s.time = $("rm-time").value;
+      s.title = $("rm-title").value;
+      s.note = $("rm-note").value;
+      if (!s.title.trim()) { s.error = "请填写提醒标题。"; renderRemind(root); return; }
+      if (!s.daily && s.weekdays.length === 0) { s.error = "请至少选择一个重复日，或改为每天。"; renderRemind(root); return; }
+      var days = s.daily ? "daily" : s.weekdays.slice().sort(function (a, b) { return a - b; }).join(",");
+      if (remEditingId !== null) {
+        state.reminders.forEach(function (r) {
+          if (String(r.id) === String(remEditingId)) {
+            r.kind = s.kind; r.title = s.title.trim(); r.time = s.time; r.days = days; r.note = s.note.trim();
+          }
+        });
+      } else {
+        var existing = null;
+        state.reminders.push({
+          id: uid(), kind: s.kind, title: s.title.trim(), time: s.time,
+          days: days, note: s.note.trim(), enabled: true, lastFired: ""
+        });
+        void existing;
+      }
+      save();
+      remFormOpen = false;
+      remEditingId = null;
+      remFormState = null;
+      renderRemind(root);
+    });
+  }
+
+  /* ================= 长图生成（原版 renderTextImage / shareImageBlob） ================= */
+  function renderTextImage(title, lines) {
+    return new Promise(function (resolve) {
+      var width = 780, pad = 44;
+      var maxTextWidth = width - pad * 2;
+      var canvas = document.createElement("canvas");
+      var cx = canvas.getContext("2d");
+      if (!cx) { resolve(null); return; }
+      function font(size, bold) { return (bold ? "700 " : "") + size + 'px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif'; }
+      var wrapped = [];
+      lines.forEach(function (line) {
+        var size = line.size || 30;
+        var bold = !!line.bold;
+        var header = bold && size >= 32;
+        var indent = header ? 24 : 0;
+        cx.font = font(size, bold);
+        var rest = line.text;
+        var first = true;
+        while (rest.length > 0) {
+          var cut = rest.length;
+          while (cut > 0 && cx.measureText(rest.slice(0, cut)).width > maxTextWidth - indent) cut -= 1;
+          if (cut === 0) cut = 1;
+          wrapped.push({ text: rest.slice(0, cut), size: size, bold: bold, color: line.color || "#101010", gap: first ? (line.gap !== undefined ? line.gap : 14) : 6, header: header && first, indent: indent });
+          rest = rest.slice(cut);
+          first = false;
+        }
+      });
+      var height = pad + 64 + 24;
+      wrapped.forEach(function (w) { height += w.size * 1.5 + w.gap; });
+      height += pad + 58;
+      canvas.width = width;
+      canvas.height = height;
+      cx.fillStyle = "#ffffff";
+      cx.fillRect(0, 0, width, height);
+      cx.strokeStyle = "#e3e3de";
+      cx.lineWidth = 2;
+      cx.strokeRect(14, 14, width - 28, height - 28);
+      cx.fillStyle = "#101010";
+      cx.font = font(40, true);
+      cx.fillText(title, pad, pad + 42);
+      cx.fillStyle = "#a4d233";
+      cx.fillRect(pad, pad + 58, 72, 6);
+      var y = pad + 64 + 24;
+      var seenContent = false;
+      wrapped.forEach(function (w) {
+        if (w.header && seenContent) {
+          cx.fillStyle = "#e3e3de";
+          cx.fillRect(pad, y + 6, maxTextWidth, 2);
+        }
+        cx.font = font(w.size, w.bold);
+        cx.fillStyle = w.color;
+        y += w.gap + w.size;
+        if (w.header) {
+          cx.fillStyle = "#a4d233";
+          cx.fillRect(pad, y - w.size + 6, 12, 12);
+          cx.fillStyle = w.color;
+        }
+        cx.fillText(w.text, pad + w.indent, y);
+        y += w.size * 0.5;
+        seenContent = true;
+      });
+      cx.fillStyle = "#e3e3de";
+      cx.fillRect(pad, height - pad - 34, maxTextWidth, 2);
+      cx.font = font(22, false);
+      cx.fillStyle = "#54544e";
+      cx.fillText("ACO 健康关怀 · 由本人健康记录汇总生成", pad, height - pad + 2);
+      canvas.toBlob(function (blob) { resolve(blob); }, "image/png");
+    });
+  }
+  function shareImageBlob(blob, filename) {
+    return new Promise(function (resolve) {
+      var file;
+      try { file = new File([blob], filename, { type: "image/png" }); } catch (e) { file = null; }
+      var nav = navigator;
+      if (file && nav.canShare && nav.canShare({ files: [file] }) && typeof nav.share === "function") {
+        nav.share({ files: [file] }).then(resolve, function () { downloadBlob(blob, filename); resolve(); });
+        return;
+      }
+      downloadBlob(blob, filename);
+      resolve();
+    });
+  }
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  /* ================= 报告（原版 ReportSection） ================= */
+  var reportPeriod = 7;
+  var reportImgNote = "";
+  function renderReport(root) {
+    var p = profile();
+    var all = recordsDesc();
+    var latest = latestMap();
+    var periodLabel = reportPeriod === 7 ? "本周" : "本月";
+    var since = Date.now() - reportPeriod * 24 * 3600 * 1000;
+    var inPeriod = all.filter(function (r) { return r.ts >= since; });
+    var daySet = {};
+    inPeriod.forEach(function (r) { daySet[new Date(r.ts).toLocaleDateString("en-CA")] = true; });
+    var recordedDays = Object.keys(daySet).length;
+
+    var trends = [];
+    METRICS.forEach(function (def) {
+      var rows = inPeriod.filter(function (r) { return r.type === def.key; })
+        .slice().sort(function (a, b) { return a.ts - b.ts; });
+      if (rows.length < 2) return;
+      var first = rows[0], last = rows[rows.length - 1];
+      var pct = first.value !== 0 ? ((last.value - first.value) / Math.abs(first.value)) * 100 : 0;
+      trends.push({ def: def, first: first, last: last, pct: pct });
+    });
+    var abMap = {};
+    inPeriod.forEach(function (r) {
+      var g = gradeOf(r);
+      if (g.level !== "warn" && g.level !== "danger") return;
+      var def = METRIC_MAP[r.type];
+      if (!def) return;
+      var cur = abMap[r.type] || { def: def, count: 0, worst: "warn" };
+      cur.count += 1;
+      if (g.level === "danger") cur.worst = "danger";
+      abMap[r.type] = cur;
+    });
+    var abnormalSummary = Object.keys(abMap).map(function (k) { return abMap[k]; })
+      .sort(function (a, b) { return b.count - a.count; });
+
+    var keyDefs = ["systolic", "diastolic", "glucose_fasting", "hba1c", "tg", "uric_acid", "weight"]
+      .map(function (k) { return METRIC_MAP[k]; })
+      .filter(Boolean)
+      .map(function (def) { return { def: def, reading: latest[def.key] || null }; })
+      .filter(function (x) { return x.reading; });
+
+    var conditionText = (p.tags && p.tags.length) ? p.tags.join("、") : "未填写";
+    var medReminders = state.reminders.filter(function (r) { return r.kind === "medication"; });
+    var todayText = new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" });
+    function trendWord(pct) {
+      return Math.abs(pct) < 2 ? { arrow: "→", word: "平稳" } : pct > 0 ? { arrow: "↑", word: "涨了" } : { arrow: "↓", word: "降了" };
+    }
+
+    var html = "";
+    html += '<h1 class="t-2xl font-black tracking-tight">健康报告</h1>';
+    html += speechButtonHTML("rep-speech", "听一听这期报告");
+    html += '<p class="t-sm text-dim" style="margin-top:.5rem; line-height:26px;">' + esc(p.name || "我的") + " · " + (p.age ? p.age + " 岁" : "年龄未填") + " · 主要关注：" + esc(conditionText) + " · " + esc(todayText) + "</p>";
+    html += '<div class="seg w-full" role="group" aria-label="报告周期" style="margin-top:1rem; display:flex;">' +
+      [7, 30].map(function (d) {
+        return '<button type="button" data-report-period="' + d + '" aria-pressed="' + (reportPeriod === d ? "true" : "false") + '" class="t-lg" style="flex:1; padding:.625rem 1rem;">' + (d === 7 ? "本周" : "本月") + "</button>";
+      }).join("") + "</div>";
+
+    if (all.length === 0) {
+      html += '<p class="empty t-sm text-dim" style="margin-top:1.5rem; padding:1.25rem; line-height:26px;">还没有记录，先去「记录」里记上几笔，这里就会生成您的健康报告。</p>';
+      root.innerHTML = html;
+      wireReportCommon(root, function () { return []; });
+      return;
+    }
+
+    html += '<section aria-label="记录坚持情况" class="card p-5" style="margin-top:1.5rem;">' +
+      '<p class="t-lg" style="line-height:32px;">' + periodLabel + '您记了 <span class="t-3xl font-black tnum">' + recordedDays + '</span> 天，一共 <span class="t-3xl font-black tnum">' + inPeriod.length + "</span> 笔。" +
+      (recordedDays >= 5 ? "记得很勤，这份坚持最难得。" : "慢慢来，想起来就记一笔，趋势就看得出来了。") + "</p></section>";
+
+    html += sectionTitleHTML("最近一次关键数值");
+    html += '<div class="grid grid-cols-2 gap-px overflow-hidden rounded border bg-hairline shadow-card">';
+    keyDefs.forEach(function (x) {
+      var g = gradeOf(x.reading);
+      var base = personalBaseline(x.def.key, x.reading.ts);
+      var note = baselineNote(x.def, x.reading.value, base);
+      var bg = g.level === "danger"
+        ? "background:color-mix(in srgb, var(--danger) 6%, var(--surface));"
+        : g.level === "warn"
+          ? "background:color-mix(in srgb, var(--warn) 7%, var(--surface));"
+          : "background:var(--surface);";
+      html += '<div class="p-4" style="' + bg + '">' +
+        '<p class="t-sm text-dim">' + esc(x.def.name) + "</p>" +
+        '<p class="num-in t-3xl font-black tnum" style="margin-top:.25rem;">' + x.reading.value + '<span class="unit">' + esc(x.def.unit) + "</span></p>" +
+        '<p style="margin-top:.375rem;">' + statusBadgeHTML(g, "t-sm") + "</p>" +
+        (note ? '<p class="t-xs text-dim" style="margin-top:.25rem; line-height:19px;">' + esc(note) + "</p>" : "") +
+        "</div>";
+    });
+    html += "</div>";
+
+    html += sectionTitleHTML(periodLabel + "趋势");
+    if (trends.length === 0) {
+      html += '<p class="t-sm text-dim" style="line-height:26px;">这段时间每项记录还不到 2 次，趋势看不出来；同一项多记几次，这里就会显示涨了还是降了。</p>';
+    } else {
+      html += '<ul class="card divide-y" style="padding:0 1rem;">';
+      trends.forEach(function (t) {
+        var w = trendWord(t.pct);
+        html += '<li class="flex items-baseline justify-between gap-3" style="padding:.875rem 0;">' +
+          '<span class="t-lg font-bold">' + esc(t.def.name) + "</span>" +
+          '<span class="tnum text-dim">' + t.first.value + " → " + t.last.value + esc(t.def.unit) + "</span>" +
+          '<span class="t-xl font-black"><span aria-hidden="true">' + w.arrow + "</span> " + w.word + "</span></li>";
+      });
+      html += "</ul>";
+    }
+
+    html += sectionTitleHTML(periodLabel + "异常汇总");
+    if (abnormalSummary.length === 0) {
+      html += '<p class="t-sm text-dim" style="line-height:26px;">这段时间没有不在正常范围的记录，继续保持。</p>';
+    } else {
+      html += '<ul class="space-y-3">';
+      abnormalSummary.forEach(function (a) {
+        html += '<li class="card p-4"><p class="t-lg font-bold" style="line-height:28px;"><span aria-hidden="true">' + (a.worst === "danger" ? "⚠" : "↑") + "</span> " + esc(a.def.name) + "：" + a.count + " 次不在正常范围" + (a.worst === "danger" ? "（到过「危险」档）" : "") + "</p></li>";
+      });
+      html += "</ul>";
+    }
+
+    if (hasHintsOrStreaks()) {
+      html += sectionTitleHTML("连续异常与苗头提示") + '<div class="space-y-3">' + streakCardsHTML() + hintsCardsHTML() + "</div>";
+    }
+
+    html += '<section aria-label="发给家人或医生" class="card-flat border-2 border-text shadow-card" style="margin-top:2rem; padding:1.25rem; border-radius:var(--radius);">' +
+      '<h2 class="t-xl font-black">发给家人 / 医生</h2>' +
+      '<p class="t-sm text-dim" style="margin-top:.25rem; line-height:26px;">生成一张报告图片，保存后发给家人或医生看就行，对方不用登录。图片里只有这一期报告的内容。</p>' +
+      '<button type="button" id="rep-img-report" class="btn-primary w-full t-lg" style="margin-top:.75rem;">生成报告图片</button>' +
+      (reportImgNote ? '<p role="status" class="t-sm text-dim" style="margin-top:.5rem;">' + esc(reportImgNote) + "</p>" : "") +
+      "</section>";
+
+    html += '<section aria-label="就医资料包" class="card p-5" style="margin-top:1.5rem;">' +
+      '<h2 class="t-xl font-black">就医资料包</h2>' +
+      '<p class="t-sm text-dim" style="margin-top:.25rem; line-height:26px;">去医院前打开这一页，或者生成图片带上，医生看起来快。</p>' +
+      '<dl class="divide-y t-sm" style="margin-top:.75rem; line-height:28px;">' +
+      '<div class="flex gap-3" style="padding:.625rem 0;"><dt class="font-bold shrink-0" style="width:5rem;">基本档案</dt><dd>' + esc(p.name || "未填昵称") + "，" + (p.age ? p.age + " 岁" : "年龄未填") + (p.sex ? "，" + esc(p.sex) : "") + "</dd></div>" +
+      '<div class="flex gap-3" style="padding:.625rem 0;"><dt class="font-bold shrink-0" style="width:5rem;">主要病史</dt><dd>' + esc(conditionText) + "</dd></div>" +
+      '<div class="flex gap-3" style="padding:.625rem 0;"><dt class="font-bold shrink-0" style="width:5rem;">过敏史</dt><dd>' + esc(p.allergies || "未填写（就诊时请口头告诉医生）") + "</dd></div>" +
+      '<div class="flex gap-3" style="padding:.625rem 0;"><dt class="font-bold shrink-0" style="width:5rem;">在服药</dt><dd>' +
+      (medReminders.length ? medReminders.map(function (r) { return esc(r.time) + " " + esc(r.title); }).join("；") : "暂无服药提醒记录（在「提醒」里建了吃药提醒就会列在这里）") +
+      "</dd></div></dl>" +
+      '<button type="button" id="rep-img-pack" class="w-full t-lg font-bold" style="margin-top:1rem; border-radius:999px; border:2px solid var(--text); background:var(--surface); padding:.875rem 0;">生成就医资料包图片</button>' +
+      "</section>";
+    html += '<p class="t-xs text-dim" style="margin-top:1.5rem; line-height:19px;">' + esc(DISCLAIMER_SHORT) + "</p>";
+    root.innerHTML = html;
+
+    function reportSpeechSeq() {
+      if (p.name) return null;
+      var seq = ["cnin", "cde", reportPeriod === 7 ? "s_rep_week" : "s_rep_month", "s_rep_report"];
+      var nd = numSeq(recordedDays);
+      if (!nd) return null;
+      seq = catSeq(seq, [GAP_SENT, "s_rep_days"], nd, ["ctian"]);
+      for (var i = 0; i < keyDefs.length; i++) {
+        var x = keyDefs[i];
+        var v = valueSeq(x.def, x.reading.value);
+        if (!v || seq === null) return null;
+        seq = catSeq(seq, [GAP_SENT, "m_" + x.def.key, "s_rep_recent"], v);
+      }
+      if (seq === null) return null;
+      if (abnormalSummary.length) {
+        var ab = ["s_rep_warn"];
+        for (var j = 0; j < abnormalSummary.length; j++) {
+          var a = abnormalSummary[j];
+          var cn = numSeq(a.count);
+          if (!cn || ab === null) return null;
+          if (j) ab.push(GAP_ITEM);
+          ab = catSeq(ab, ["m_" + a.def.key, "s_rep_abn_mid"], cn, ["cci", "s_rep_abn_post"]);
+        }
+        if (ab === null) return null;
+        seq = catSeq(seq, [GAP_SENT], ab);
+      } else {
+        seq = catSeq(seq, [GAP_SENT, "s_rep_clean"]);
+      }
+      if (seq === null) return null;
+      var hs = hintsSpeechSeq();
+      if (hs === null) return null;
+      if (hs.length) seq = catSeq(seq, [GAP_SENT], hs);
+      return seq;
+    }
+    wireReportCommon(root, reportSpeechSeq);
+
+    function buildReportLines() {
+      var lines = [
+        { text: (p.name || "我的") + " · " + (p.age ? p.age + " 岁" : "年龄未填") + " · " + todayText, size: 28, color: "#54544e" },
+        { text: "主要关注：" + conditionText, size: 28, color: "#54544e", gap: 8 },
+        { text: periodLabel + "记录坚持：" + recordedDays + " 天有记录", size: 32, bold: true, gap: 26 },
+        { text: "最近一次关键数值", size: 32, bold: true, gap: 26 }
+      ];
+      keyDefs.forEach(function (x) {
+        lines.push({ text: x.def.name + "：" + x.reading.value + x.def.unit + "（" + fmtTime(x.reading.ts) + "）", size: 30 });
+      });
+      lines.push({ text: periodLabel + "趋势", size: 32, bold: true, gap: 26 });
+      if (trends.length) {
+        trends.forEach(function (t) {
+          var w = trendWord(t.pct);
+          lines.push({ text: t.def.name + "：" + t.first.value + " → " + t.last.value + t.def.unit + " " + w.arrow + " " + w.word, size: 30 });
+        });
+      } else {
+        lines.push({ text: "这段时间记录还少，趋势看不出来。", size: 30 });
+      }
+      lines.push({ text: "异常汇总", size: 32, bold: true, gap: 26 });
+      if (abnormalSummary.length) {
+        abnormalSummary.forEach(function (a) {
+          lines.push({ text: a.def.name + "：" + a.count + " 次不在正常范围" + (a.worst === "danger" ? "（到过危险档）" : ""), size: 30 });
+        });
+      } else {
+        lines.push({ text: "这段时间没有不在正常范围的记录。", size: 30 });
+      }
+      lines.push({ text: DISCLAIMER_SHORT, size: 24, color: "#54544e", gap: 30 });
+      return lines;
+    }
+    function buildPackLines() {
+      var lines = [
+        { text: (p.name || "我的") + " · " + (p.age ? p.age + " 岁" : "年龄未填") + (p.sex ? " · " + p.sex : ""), size: 28, color: "#54544e" },
+        { text: "主要病史：" + conditionText, size: 30, gap: 18 },
+        { text: "过敏史：" + (p.allergies || "未填写"), size: 30, gap: 8 },
+        { text: "在服药提醒（本人自填，来自提醒清单）", size: 32, bold: true, gap: 26 }
+      ];
+      if (medReminders.length) {
+        medReminders.forEach(function (r) {
+          lines.push({ text: r.time + " " + r.title + (r.note ? "（" + r.note + "）" : ""), size: 30 });
+        });
+      } else {
+        lines.push({ text: "暂无服药提醒记录。", size: 30 });
+      }
+      lines.push({ text: "近期关键指标与趋势", size: 32, bold: true, gap: 26 });
+      keyDefs.forEach(function (x) {
+        var base = personalBaseline(x.def.key, x.reading.ts);
+        lines.push({ text: x.def.name + "：最近 " + x.reading.value + x.def.unit + (base ? "；近一个月平时平均 " + base.mean.toFixed(x.def.decimals) + x.def.unit : ""), size: 30 });
+      });
+      lines.push({ text: "异常汇总", size: 32, bold: true, gap: 26 });
+      if (abnormalSummary.length) {
+        abnormalSummary.forEach(function (a) {
+          lines.push({ text: a.def.name + "：" + periodLabel + " " + a.count + " 次不在正常范围", size: 30 });
+        });
+      } else {
+        lines.push({ text: periodLabel + "没有不在正常范围的记录。", size: 30 });
+      }
+      lines.push({ text: "本资料包只汇总本人记录，不做诊断结论。就诊时请把原始报告一并带上。", size: 24, color: "#54544e", gap: 30 });
+      lines.push({ text: DISCLAIMER_SHORT, size: 24, color: "#54544e", gap: 8 });
+      return lines;
+    }
+    function makeImage(kind) {
+      reportImgNote = "正在生成图片…";
+      renderReport(root);
+      renderTextImage(kind === "report" ? "健康报告" : "就医资料包", kind === "report" ? buildReportLines() : buildPackLines()).then(function (blob) {
+        if (!blob) {
+          reportImgNote = "这台设备暂时生成不了图片，可以把这一页截图发给家人或医生。";
+          renderReport(root);
+          return;
+        }
+        reportImgNote = "";
+        shareImageBlob(blob, kind === "report" ? "健康报告.png" : "就医资料包.png");
+      });
+    }
+    var btnR = $("rep-img-report");
+    if (btnR) btnR.addEventListener("click", function () { makeImage("report"); });
+    var btnP = $("rep-img-pack");
+    if (btnP) btnP.addEventListener("click", function () { makeImage("pack"); });
+  }
+  function wireReportCommon(root, getSeq) {
+    wireSpeechButton("rep-speech", "听一听这期报告", getSeq);
+    root.querySelectorAll("[data-report-period]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        reportPeriod = Number(btn.getAttribute("data-report-period"));
+        renderReport(root);
+      });
+    });
+  }
+
+  /* ================= 我的（原版 AboutSection） ================= */
+  var adminOpen = false;
+  function renderAbout(root) {
+    var p = profile();
+    var conditionText = (p.tags && p.tags.length) ? p.tags.join("、") : "未填写";
+    var html = "";
+    html += '<section aria-label="技术说明" class="card-flat border-2 border-text shadow-card" style="border-radius:var(--radius-lg); padding:1.25rem;">' +
+      '<p class="t-xs font-medium tracking-widest text-dim">技术底气</p>' +
+      '<h1 class="t-2xl font-black tracking-tight" style="margin-top:.5rem; line-height:1.35;">由世界前沿的旗舰大模型驱动，<br />背后是一支强大的 AI 团队。</h1>' +
+      '<p class="t-sm" style="margin-top:.75rem; line-height:28px;">本工具的判读与建议引擎，由当前世界最先进的 AI 大模型旗舰版本提供智能支持，处于人工智能应用的世界最前沿；背后是一支强大的 AI 团队在持续打磨指标体系、食物库与建议规则。</p>' +
+      '<p class="t-sm" style="margin-top:.5rem; line-height:28px;">对团队成员完全免费开放，能力不输任何付费版本——这是团队给每位成员的健康福利，不是商品。</p>' +
+      "</section>";
+
+    html += '<div id="about-account"></div>';
+
+    /* 独立版与完整版的四项差异（按约定只出现在「我的」页，大白话一句一项） */
+    html += '<section aria-label="独立版说明">' + sectionTitleHTML("独立版说明") +
+      '<div class="space-y-3 t-sm" style="line-height:26px;">' +
+      "<p>一、数据只存这台手机：独立版没有账号找回，换手机、换浏览器或者清掉浏览器数据，之前的记录就找不回来了；完整版绑定 Web3 地址后，换设备登录就能找回。</p>" +
+      "<p>二、朗读是预录的真人声：点「听一听」播的是提前用与完整版同款声线录好的自然语音，不是手机自带的机器声；昵称、提醒标题这类您自己填写的文字没有录音，播到那一段时会提示语音暂不可用。</p>" +
+      "<p>三、不能拍照识别：拍报告自动填、拍药盒建提醒是完整版的功能，独立版里只能手动填数字。</p>" +
+      "<p>四、没有后台统计：完整版能统计使用人数、管理员能看总数，独立版没有，谁用了、用得怎么样都不会上传。</p>" +
+      "</div></section>";
+
+    html += sectionTitleHTML("我的档案") +
+      '<p class="t-sm text-dim">当前标签：' + esc(conditionText) + "。修改后各项建议会立即按新档案重新生成。</p>" +
+      '<div id="about-profile"></div>';
+
+    html += '<section aria-label="免责声明全文" style="margin-top:2.5rem; border-top:2px solid var(--text); padding-top:1.25rem;">' +
+      '<h2 class="t-lg font-bold">免责声明</h2>' +
+      '<div class="space-y-3 t-sm" style="margin-top:.75rem; line-height:28px;">' +
+      "<p><strong>本工具只做健康管理参考，不是医疗器械，不提供医疗诊断，不开具处方。</strong>全部指标判读依据公开通用的成人参考范围（《中国高血压防治指南》《中国成人血脂异常防治指南》《中国 2 型糖尿病防治指南》《中国高尿酸血症与痛风诊疗指南》及常规体检参考区间），仅供个人健康管理参考；个体差异、测量条件与仪器误差都可能影响结果，不能替代医生的面诊、实验室检查与临床判断。</p>" +
+      "<p><strong>指标异常请及时就医。</strong>出现胸痛、呼吸困难、意识异常、持续高热、大出血等急症症状时，请立即拨打急救电话或前往医院。连续异常或达到“异常”分级的指标，请在复查确认后尽快就诊。</p>" +
+      "<p>饮食、运动与作息建议为一般性健康科普信息，不针对任何个人的具体病情。用药的开始、调整、停止必须由医生决定；本工具仅提供服药时间提醒。</p>" +
+      "<p><strong>本助手不推荐药物、不推荐保健品。</strong>饮食建议仅为日常食物建议；吃不吃药、吃什么药，请听医生的。</p>" +
+      "<p>本工具供团队内部免费使用，不构成任何医疗服务承诺。</p>" +
+      "</div></section>";
+
+    html += '<section aria-label="隐私声明全文" style="margin-top:2rem; border-top:1px solid var(--border); padding-top:1.25rem;">' +
+      '<h2 class="t-lg font-bold">隐私声明</h2>' +
+      '<div class="space-y-3 t-sm" style="margin-top:.75rem; line-height:28px;">' +
+      "<p><strong>存储范围：</strong>您填写的健康档案（昵称、年龄、性别、身高、病史标签）、您录入的指标记录、您设置的提醒。</p>" +
+      "<p><strong>两种保存方式：</strong>① 本机访客模式（默认）：数据按这台设备上的随机身份标记隔离，只有在这台设备上打开才能看到，不用注册登录；标记只保存在本机浏览器中，清除浏览器数据、更换设备或浏览器后标记会重新生成，旧记录无法找回，请勿在公用设备上使用。② Web3 地址账号（绑定后）：数据按您的地址账号保存在服务端，换任何设备用同一地址＋密码登录即可找回全部数据；绑定时本机已有数据会并入账号，之后以账号数据为准。</p>" +
+      "<p><strong>密码与地址：</strong>密码在服务端只以加盐哈希形式存储（相当于只存指纹、不存原密码），任何人——包括团队管理员——都看不到您的明文密码，登录校验在服务端完成。Web3 地址仅作账号标识，不需要连接钱包、不需要签名授权，不涉及您的任何链上资产。本工具没有短信/邮箱验证，密码遗忘无法找回，请妥善保管。</p>" +
+      "<p><strong>可见范围：</strong>您的数据只属于您，团队管理员与其他成员无法查看任何人的个人健康数据、档案内容或地址明细。团队层面只统计使用人数、每日访问人数这类聚合总数；管理员凭口令只能看到这些总数。</p>" +
+      "<p><strong>使用范围：</strong>仅用于展示您本人的趋势与提醒、生成您的健康建议。不出售、不外传、不用于广告或任何商业用途。</p>" +
+      "<p><strong>您的权利：</strong>您可以随时修改档案、删除任意一条记录或提醒。如需彻底删除全部数据，请联系团队管理员处理。</p>" +
+      "</div></section>";
+
+    html += '<section aria-label="指标参考范围来源" style="margin-top:2rem; border-top:1px solid var(--border); padding-top:1.25rem; padding-bottom:1rem;">' +
+      '<h2 class="t-lg font-bold">指标与参考范围</h2>' +
+      '<ul class="space-y-15 t-sm" style="margin-top:.75rem; line-height:26px; color:var(--dim);">';
+    METRICS.forEach(function (m) {
+      html += '<li class="flex justify-between gap-3 border-b" style="padding-bottom:.375rem;"><span class="text-text">' + esc(m.name) + '</span><span class="tnum">' + esc(m.rangeText) + (m.unit ? " " + esc(m.unit) : "") + "</span></li>";
+    });
+    html += "</ul>" +
+      '<p class="t-xs text-dim" style="margin-top:.75rem; line-height:19px;">参考范围为成人通用值；孕妇、儿童、老年人及已有确诊疾病者的目标值以医生医嘱为准。食物嘌呤等数值为每 100g 可食部的常见参考量级，来源为中国食物成分表与临床营养常用分级。</p>' +
+      '<p class="t-sm text-dim" style="margin-top:.75rem; line-height:28px;">几个英文缩写的大白话：BMI 是「体重指数」，用体重和身高算出来的胖瘦数，18.5–23.9 之间正好；LDL 是「坏胆固醇」，越低越好；HDL 是「好胆固醇」，高一点反而护血管；ALT、AST 是肝功能指标，高了说明肝在喊累；TSH 是甲状腺的「指挥信号」，高了低了都要让医生看看；HbA1c（糖化血红蛋白）是近两三个月血糖的平均账。</p>' +
+      "</section>";
+
+    html += '<div style="margin-top:3rem; border-top:1px solid var(--border); padding-top:1rem; padding-bottom:.5rem;" class="text-center">' +
+      '<button type="button" id="admin-toggle" aria-expanded="' + (adminOpen ? "true" : "false") + '" class="t-xs text-dim" style="padding:.5rem .75rem;">数据统计 · 管理员</button>' +
+      (adminOpen
+        ? '<div style="margin-top:.5rem;" class="text-left"><p class="t-sm text-dim" style="line-height:26px;">数据统计是完整版提供的功能：这个独立版没有后台统计，也没有管理员区，谁用了、用得怎么样都不会上传。</p></div>'
+        : "") +
+      "</div>";
+    html += '<p class="t-xs text-dim text-center" style="margin-top:2.5rem; padding-bottom:.5rem;">当前版本：2026.12.25 · 旗舰升级版 · UI 旗舰版（语音版本号 V3）</p>';
+    root.innerHTML = html;
+
+    $("about-account").innerHTML = accountSectionHTML("about", true);
+    var rerenderAboutAcct = function () {
+      $("about-account").innerHTML = accountSectionHTML("about", true);
+      wireAccountSection("about", rerenderAboutAcct);
+    };
+    wireAccountSection("about", rerenderAboutAcct);
+    $("about-profile").innerHTML = profileFormHTML("about", p);
+    wireProfileForm("about", null);
+    $("admin-toggle").addEventListener("click", function () {
+      adminOpen = !adminOpen;
+      renderAbout(root);
+    });
+  }
+
+  /* ================= 导航与阶段流（原版 App） ================= */
+  var TABS = [
+    ["overview", "首页"],
+    ["record", "记录"],
+    ["advice", "建议"],
+    ["remind", "提醒"],
+    ["report", "报告"],
+    ["about", "我的"]
+  ];
+  var currentTab = "overview";
+  var setupSkipped = false;
+  function renderNav() {
+    var nav = $("bottom-nav");
+    nav.innerHTML = TABS.map(function (t) {
+      var active = currentTab === t[0];
+      return '<button type="button" data-tab="' + t[0] + '"' + (active ? ' aria-current="page"' : "") + ">" +
+        '<span class="nav-dot" style="width:' + (active ? "1.75rem" : ".75rem") + "; background:" + (active ? "var(--accent)" : "transparent") + ';"></span>' + t[1] + "</button>";
+    }).join("");
+    nav.querySelectorAll("[data-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () { showTab(btn.getAttribute("data-tab")); });
+    });
+  }
+  function showTab(tab) {
+    stopSpeech();
+    currentTab = tab;
+    renderNav();
+    var root = $("view-root");
+    root.classList.remove("page-in");
+    void root.offsetWidth;
+    root.classList.add("page-in");
+    if (tab === "overview") renderOverview(root);
+    else if (tab === "record") renderRecord(root);
+    else if (tab === "advice") renderAdvice(root);
+    else if (tab === "remind") renderRemind(root);
+    else if (tab === "report") renderReport(root);
+    else if (tab === "about") renderAbout(root);
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }
+  function profileEmpty() {
+    var p = state.profile;
+    if (!p) return true;
+    return !p.age && !p.sex && !(p.tags && p.tags.length) && !p.name;
+  }
+  function enterMain() {
+    $("gate").style.display = "none";
+    $("setup").style.display = "none";
+    $("app").style.display = "";
+    showTab("overview");
+  }
+  function enterSetup() {
+    $("gate").style.display = "none";
+    $("app").style.display = "none";
+    $("setup").style.display = "";
+    $("setup-account").innerHTML = accountSectionHTML("setup", false);
+    var rerenderSetupAcct = function () {
+      $("setup-account").innerHTML = accountSectionHTML("setup", false);
+      wireAccountSection("setup", rerenderSetupAcct);
+    };
+    wireAccountSection("setup", rerenderSetupAcct);
+    $("setup-profile").innerHTML = profileFormHTML("setup", profile());
+    wireProfileForm("setup", function () {
+      setupSkipped = true;
+      enterMain();
+    });
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    if (!state.agreed) {
+      $("app").style.display = "none";
+      $("setup").style.display = "none";
+      $("gate").style.display = "";
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (profileEmpty() && !setupSkipped) { enterSetup(); return; }
+    enterMain();
+  }
+  function init() {
+    load();
+    var check = $("gate-check");
+    var confirmBtn = $("gate-confirm");
+    check.addEventListener("change", function () { confirmBtn.disabled = !check.checked; });
+    confirmBtn.addEventListener("click", function () {
+      if (!check.checked) return;
+      state.agreed = true;
+      save();
+      route();
+    });
+    $("setup-skip").addEventListener("click", function () {
+      setupSkipped = true;
+      enterMain();
+    });
+    route();
+  }
+  document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
