@@ -3297,5 +3297,39 @@
   }
   document.addEventListener("DOMContentLoaded", init);
   </script>
+  <script>
+  (function () {
+    try {
+      var NS = "acoahei-health";
+      var base = "https://abacus.jasoncameron.dev/hit/" + NS + "/";
+      function hit(name) {
+        var url = base + name;
+        if (window.fetch) {
+          fetch(url, { mode: "cors", keepalive: true }).catch(function () {
+            new Image().src = url;
+          });
+        } else {
+          new Image().src = url;
+        }
+      }
+      var today = new Date();
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      var dayKey = today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
+      var seenTotal = false, seenDay = false;
+      try {
+        seenTotal = !!localStorage.getItem("aco-h-total");
+        seenDay = localStorage.getItem("aco-h-day") === dayKey;
+      } catch (e) {}
+      if (!seenTotal) {
+        hit("visits-total");
+        try { localStorage.setItem("aco-h-total", "1"); } catch (e) {}
+      }
+      if (!seenDay) {
+        hit("visits-" + dayKey);
+        try { localStorage.setItem("aco-h-day", dayKey); } catch (e) {}
+      }
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>
